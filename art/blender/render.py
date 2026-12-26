@@ -30,12 +30,13 @@ for f in sorted(here.glob('cast_*.py')):
 
 out = pathlib.Path(a.out)
 out.mkdir(parents=True, exist_ok=True)
-todo = [m for m in MODELS.values() if (not a.names or m['name'] in a.names) and (not a.kind or m['kind'] == a.kind)]
+todo = [m for m in MODELS.values() if (not a.names or m['name'] in a.names) and (not a.kind or m['kind'] in a.kind.split(','))]
+(out / 'names.txt').write_text('\n'.join(MODELS))  # so a retired model stays retired
 i, n = map(int, a.share.split('/'))
 bad = 0
 for m in todo[i::n]:
     strip, note = out / f"{m['name']}.webp", out / f"{m['name']}.json"
-    if note.exists() and strip.exists() and not a.again:
+    if note.exists() and strip.exists() and not a.again and json.loads(note.read_text())['poses'] >= a.poses:
         continue
     t0, c0 = time.time(), time.process_time()
     try:

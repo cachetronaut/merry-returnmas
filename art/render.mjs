@@ -1,4 +1,4 @@
-// Draws the stand-in cast in headless Chrome and saves each as a strip of three poses. Run: node art/render.mjs [names]
+// Draws the panels, buttons, tinsel and wallpaper in headless Chrome. Run: node art/render.mjs [names]
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { chrome } from './chrome.mjs';
@@ -7,9 +7,9 @@ const here = import.meta.dirname;
 const out = path.join(here, '../public/art');
 const only = process.argv.slice(2);
 // How wide one pose is saved, in real pixels. Big enough for a phone, small enough for its data plan.
-const SAVE = { flo: 440, santa: 300, snowman: 270, palm: 260, flamingo: 160, sun: 220, desk: 860, sign: 380, bell: 130, gifts: 360, sweater: 300, siren: 200, bulbs: 860, snow: 860, logo: 800, wall: 480, tinsel: 480 };
+const SAVE = { wall: 480, tinsel: 480 };
 
-const QUALITY = { 'slab-green': 55, 'slab-pink': 55, 'slab-paper': 60, 'slab-white': 60, 'slab-teal': 55, wall: 60, desk: 68, bulbs: 62, logo: 70 };
+const QUALITY = { 'slab-green': 55, 'slab-pink': 55, 'slab-paper': 60, 'slab-white': 60, 'slab-teal': 55, wall: 60 };
 
 await mkdir(out, { recursive: true });
 const c = await chrome();
@@ -41,5 +41,4 @@ const source = `document.body.style.margin=0; void 0;${await readFile(path.join(
     if (page.log.length) console.log(page.log);
   };
   await Promise.all([first, ...(queue.length > 1 ? [await open()] : []), ...(queue.length > 2 ? [await open()] : [])].map(work));
-  await writeFile(path.join(out, 'standins.json'), JSON.stringify(sheet, null, 1));
 } finally { await c.close(); }

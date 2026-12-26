@@ -20,3 +20,21 @@ Calls I made while building, and why. Newest stage last.
 - **Three tunes and nine effects for now.** The other five tunes, 20+ effects and all 24 fake buttons are stage 4.
 - **Fonts:** Gluten and Comic Neue, both under the SIL Open Font License, served from the app.
 - **Review 1 (GPT-6.3 Astra, design and use only): "gloriously tacky", five findings, all taken.** The purchase date on the receipt updates when you add it. Reminders name the giver. Flo's neck got shorter and the counter lower, so the sweater shows. The date, the stamp and the joke share one phone screen. Her caption clears her beak. The music also ducks under the rimshot, because the reviewer couldn't pick it out.
+
+## Stage 2, first half (Dec 26, 2026): the desk on a Sprite
+
+- **One Sprite, `hackmas`, address private.** Strangers get a 401. The desk runs there as a service on port 8080, with the switch on stand-ins.
+- **Smallest thing that works:** no size to pick on Sprites 2. It reports 4 CPUs and 4 GB, and Fly bills what is used, not what is there. It sleeps after a minute of quiet. I set its own spend limit to $0.80 as a backstop behind the $0.50 render rule.
+- **Deploys only add and overwrite.** `scripts/sprite.sh` sends the committed files and restarts the service. It never deletes anything up there.
+- **The proof script can drive a running desk.** `DESK=http://127.0.0.1:8080 npm run prove` ran on the Sprite against the live service.
+- **The gateway answers on the Free plan.** What's connected is in `CONNECTORS.md`.
+
+## Stage 3 (Dec 26, 2026): the clay
+
+- **Everything is rendered on the Sprite** with Blender's `bpy` and Cycles on the CPU. The Mac only holds the scripts and the finished strips.
+- **A model is a short script**, not a file somebody sculpted. Shapes are balls, ropes and slabs, pushed together per colour, remeshed, smoothed, then knocked about. Fingerprints are ridges in the surface, in patches.
+- **Three poses are three rebuilds**, with the lumps shifted a little each time, so it twitches the way real stop motion does.
+- **`render.py` skips what is finished**, so a batch can stop and start again. Three run side by side.
+- **150 are counted.** The logo, the desk and the snowbank are extra, and don't count.
+- **Panels, buttons and wallpaper stay as the lit SVG clay from stage 1.** They stretch to fit text, which a rendered picture does badly.
+- **What lands on the desk matches what you typed.** Each of the 20 samples has its own model. Anything Flo doesn't recognise becomes the gift that watches you.

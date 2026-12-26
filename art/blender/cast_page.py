@@ -9,8 +9,8 @@ RAINBOW = ('red', 'orange', 'yellow', 'lime', 'sky', 'purple', 'hot', 'teal')
 
 @model('logo', 'page', 'Merry Returnmas', px=800)
 def _(b):
-    b.word('MERRY', 0, 1.2, 1.62, ('red', 'yellow', 'lime', 'orange', 'sky'), .235, 0, .98, 5, .1)
-    b.word('RETURNMAS', 0, -.98, 1.42, ('lime', 'sky', 'hot', 'yellow', 'red', 'purple', 'orange', 'teal', 'yellow'), .2, -.2, .9, 5, .055)
+    b.word('MERRY', 0, 1.2, 1.62, ('red', 'yellow', 'lime', 'orange', 'sky'), .275, 0, .98, 5, .1)
+    b.word('RETURNMAS', 0, -.98, 1.42, ('lime', 'sky', 'yellow', 'red', 'white', 'purple', 'orange', 'teal', 'yellow'), .235, -.2, .9, 5, .055)
     # frosting that has slid a bit
     for i in range(5):
         u = i - 2

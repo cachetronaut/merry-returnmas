@@ -170,15 +170,15 @@ def _(b):
     pullover(b, 'red', 'gold')
     for r in range(6):
         c = ('gold', 'lime', 'hot', 'sky', 'orange', 'white')[r]
-        b.add(c, *[T([(-.92 + i * .154, 1.0 - r * .4, F + .06), (-.96 + i * .154 + b.wob(.03, i), .82 - r * .4, F - .16), (-.9 + i * .154 + b.wob(.05, i + r), .56 - r * .4 + b.rnd.random() * .1, F - .1)], .055, .035) for i in range(13)], v=.03, lump=.015, smooth=1)
+        b.add(c, *[T([(-.95 + i * .1, 1.02 - r * .4, F), (-.98 + i * .1 + b.wob(.03, i), .82 - r * .4, F - .16), (-.95 + i * .1 + b.rnd.uniform(-.08, .08) + b.wob(.05, i + r), .5 - r * .4 + b.rnd.random() * .12, F - .12)], .06, .035) for i in range(20)], v=.03, lump=.015, smooth=1)
 
 
 @sweater('pompoms', 'Too many pompoms')
 def _(b):
     pullover(b, 'white', 'hot', w=1.05)
-    for i in range(26):
-        x, z = b.rnd.uniform(-.85, .85), b.rnd.uniform(-1.1, 1.05)
-        r = b.rnd.uniform(.13, .26)
+    for i in range(25):
+        x, z = -.8 + (i % 5) * .4 + b.rnd.uniform(-.1, .1), .85 - (i // 5) * .4 + b.rnd.uniform(-.1, .1)
+        r = b.rnd.uniform(.12, .25)
         b.add(('red', 'green', 'hot', 'yellow', 'sky', 'orange', 'purple')[i % 7], E(x, z + b.wob(.02, i), r, y=F + .02 - r * .4), lump=.13)
 
 

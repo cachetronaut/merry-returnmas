@@ -44,7 +44,7 @@ def neck(b, c, style='crew', w=1.0, h=1.0):
     if style == 'turtle':
         b.add(c, *[T([(-.42 * w, 1.52 * h + i * .17, -.12), (0, 1.46 * h + i * .17, -.36), (.42 * w, 1.52 * h + i * .17, -.12)], .13) for i in range(3)], E(0, 1.7 * h, .42 * w, .32, .34), k='knit')
     elif style == 'vee':
-        b.add(c, T([(-.5 * w, 1.52 * h, -.1), (0, .78 * h, -.52), (.5 * w, 1.52 * h, -.1)], .1), v=.035)
+        b.add(c, T([(-.5 * w, 1.5 * h, -.22), (-.27 * w, 1.16 * h, -.5), (0, .76 * h, -.56), (.27 * w, 1.16 * h, -.5), (.5 * w, 1.5 * h, -.22)], .1), v=.035)
         b.add('plum', PL([(-.4 * w, 1.46 * h), (.4 * w, 1.46 * h), (0, .84 * h)], .2, y=-.4))
     else:
         b.add('plum', E(0, 1.42 * h, .42 * w, .15, .3, y=-.12), v=.035, lump=.01)
@@ -109,6 +109,7 @@ def legs(b, x, z, floor, bent=True, y=0, c='orange'):
 # ---------- palms
 def trunk(b, x0, z0, x1, z1, bend=.3, n=11, r=.3, r2=.19, c=('brown', '#94582a')):
     pts = []
+    n = max(n, round(math.hypot(x1 - x0, z1 - z0) / ((r + r2) / 2 * 1.15)))  # no gaps between the beads
     for i in range(n):
         k = i / (n - 1)
         pts.append((x0 + (x1 - x0) * k + math.sin(k * math.pi) * bend, z0 + (z1 - z0) * k, r + (r2 - r) * k))

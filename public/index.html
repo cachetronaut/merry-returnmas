@@ -8,7 +8,7 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#d8107a">
 <link rel="icon" href="data:,">
-<link rel="preload" href="/art/standins.json" as="fetch" crossorigin>
+<link rel="preload" href="/art/manifest.json" as="fetch" crossorigin>
 <link rel="preload" href="/art/flo.webp" as="image">
 <link rel="preload" href="/art/logo.webp" as="image">
 <link rel="preload" href="/fonts/gluten.woff2" as="font" type="font/woff2" crossorigin>
@@ -24,16 +24,16 @@
   <i class="clay bulbs" data-art="bulbs"></i>
   <div class="scene" role="img" aria-label="Flo Mingo, a flamingo in an ugly green sweater, at a leopard-print returns desk in the snow, between a shirtless Santa and a melting snowman.">
     <i class="clay sun" data-art="sun"></i>
-    <i class="clay palm a" data-art="palm"></i><i class="clay palm b" data-art="palm"></i><i class="clay palm c" data-art="palm"></i><i class="clay palm d" data-art="palm"></i>
-    <i class="clay bird a" data-art="flamingo"></i><i class="clay bird b" data-art="flamingo"></i><i class="clay bird c" data-art="flamingo"></i><i class="clay bird d" data-art="flamingo"></i>
+    <i class="clay palm a" data-art="palm-snowy"></i><i class="clay palm b" data-art="palm-snowy"></i><i class="clay palm c" data-art="palm-snowy"></i><i class="clay palm d" data-art="palm-snowy"></i>
+    <i class="clay bird a" data-art="flamingo-lawn"></i><i class="clay bird b" data-art="flamingo-lawn"></i><i class="clay bird c" data-art="flamingo-lawn"></i><i class="clay bird d" data-art="flamingo-lawn"></i>
     <i class="clay flo" data-art="flo"></i>
     <i class="clay desk" data-art="desk"></i>
     <i class="clay ding" data-art="bell"></i>
-    <i class="clay item" id="on-desk" data-art="sweater" hidden></i>
+    <i class="clay item" id="on-desk" data-art="sweater-flamingo" hidden></i>
     <i class="clay sign" data-art="sign"></i>
     <i class="clay snowman" data-art="snowman"></i>
     <i class="clay santa" data-art="santa"></i>
-    <i class="clay gifts" data-art="gifts"></i>
+    <i class="clay gifts a" data-art="gift-watching"></i><i class="clay gifts b" data-art="gift-fruitcake"></i>
     <i class="clay snow" data-art="snow"></i>
   </div>
   <div class="hem" aria-hidden="true"></div>
@@ -89,6 +89,12 @@
   <ul id="board"></ul>
   <p>Want your own calendar to nag you too? This private link keeps itself up to date.</p>
   <div class="row"><a class="works yellow" id="cal">Add to my calendar</a><button class="works yellow" id="cal-copy">Copy the calendar link</button></div>
+</section>
+
+<section class="mall" aria-labelledby="mall-title">
+  <h2 id="mall-title">The rest of the strip mall</h2>
+  <p class="pitch">Everything here is made of clay. None of it can be returned.</p>
+  <div id="shelves"></div>
 </section>
 
 <footer class="slab white">

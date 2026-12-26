@@ -113,6 +113,17 @@ try {
   const a = await roast.bring({ sample: 'candle-warmer' }); const b = await w.bring({ sample: 'candle-warmer' });
   show([after, a].some((x) => x.joke.joke.style === 'roast') && b.joke.joke.style === 'pun' && first.joke.joke.style === 'pun', 'six groans at an insult get you an insult next', a.joke.line);
 
+  head('The clay');
+  const cast = Object.entries(await (await fetch(`${base}/art/manifest.json`)).json()).filter(([, m]) => m.kind !== 'page');
+  const strips = await Promise.all(cast.map(async ([name, m]) => {
+    const f = Buffer.from(await (await fetch(`${base}/art/${name}.webp`)).arrayBuffer()); // a strip is three poses tall
+    return f.toString('latin1', 8, 12) === 'WEBP' && f.readUIntLE(24, 3) + 1 === m.w && f.readUIntLE(27, 3) + 1 === m.h * 3 ? f.toString('base64') : name;
+  }));
+  const whole = strips.filter((s) => s.length > 999);
+  show(new Set(whole).size === 150 && cast.length === 150, 'clay models served, all different, three poses each', `${new Set(whole).size} of 150`);
+  const shelf = {}; cast.forEach(([, m]) => { shelf[m.kind] = (shelf[m.kind] || 0) + 1; });
+  show(Object.values(shelf).join() === '30,20,15,25,20,20,20', 'every shelf is full', Object.entries(shelf).map(([k, n]) => `${k} ${n}`).join(', '));
+
   if (process.env.DESK) for (const x of [v, w, roast]) await x.json('reset', {});
 
   head('When a connector is down, Flo says so');
@@ -122,7 +133,7 @@ try {
   const no = await c.json('regift', { giftId: r.done.id, to: 'Marcus' });
   show(!no.ok && no.kind === 'cannot-check', "no regift she can't check", no.line);
 
-  head('Not built yet: 150 Blender models, 24 fake buttons, the full sound (stages 3 and 4)');
+  head('Not built yet: 24 fake buttons, the full sound (stage 4)');
 } catch (e) { bad++; console.error(e); } finally {
   running.forEach((p) => p.kill());
   await rm(dir, { recursive: true, force: true });

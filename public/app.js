@@ -8,7 +8,7 @@ const niceDate = (d) => new Date(`${d}T00:00:00Z`).toLocaleDateString('en-US', {
 window.returnmas = { nowPlaying }; // so anyone can check that Mute means mute
 
 // ---- clay: pictures load as they come near the screen, and hold still when they leave it
-const sizes = fetch('/art/standins.json').then((r) => r.json());
+const sizes = fetch('/art/manifest.json').then((r) => r.json());
 const seen = new IntersectionObserver((all) => all.forEach(async (e) => {
   const a = e.target; a.classList.toggle('asleep', !e.isIntersecting);
   if (e.isIntersecting && !a.style.backgroundImage) a.style.backgroundImage = `url(/art/${a.dataset.art}.webp)`;
@@ -23,6 +23,24 @@ async function mould(root = document) {
 }
 const clay = (art) => { const i = el('i', { className: 'clay' }); i.dataset.art = art; return i; };
 mould();
+
+// ---- the strip mall: every clay model in the manifest, one shop per kind
+const SHOPS = { sweater: 'Ugly Sweater Outlet', flamingo: 'Flamingos, Flamingos, Flamingos', tropical: 'Snowbird Travel', gift: 'Returned to Sender', staff: 'Now Hiring (please)', light: 'Lights, Mostly Working', stamp: 'Buttons & Regrets' };
+sizes.then((all) => {
+  $('#shelves').replaceChildren(...Object.entries(SHOPS).map(([kind, shop]) => el('section', { className: 'shop' }, el('h3', {}, shop), el('ul', {},
+    ...Object.entries(all).filter(([, m]) => m.kind === kind).map(([name, { w, h, label }]) => {
+      const c = clay(name); c.style.width = `${Math.min(1, w / h) * 100}%`;
+      return el('li', { className: w / h > 3 ? 'wide' : '' }, el('div', {}, c), label);
+    })))));
+  mould($('#shelves'));
+});
+
+// ---- what lands on the desk looks like what you typed
+const PROPS = [[/flamingo.*sweater|sweater.*flamingo/, 'sweater-flamingo'], [/cardigan/, 'sweater-cardigan'], [/hoodie/, 'sweater-hoodie'], [/sweater|jumper|pullover/, 'sweater-ohno'], [/candle|warmer/, 'gift-candle-warmer'], [/boomerang/, 'gift-boomerang'], [/karaoke|microphone/, 'gift-microphone'],
+  [/fryer/, 'gift-air-fryer'], [/jeans|pants|trousers/, 'gift-jeans'], [/shel(f|ves)|bookcase/, 'gift-bookshelf'], [/headphone|earbud|headset/, 'gift-headphones'], [/palm|inflatable/, 'gift-leaky-palm'], [/lobster|crab/, 'gift-lobster'], [/cake|cookie|chocolate/, 'gift-fruitcake'], [/slipper|shoe|boot/, 'gift-slippers'],
+  [/waffle|griddle/, 'gift-waffle-iron'], [/yoga|\bmat\b|\brug\b/, 'gift-yoga-mat'], [/clock|watch/, 'gift-alarm-clock'], [/umbrella/, 'gift-umbrella'], [/puzzle|jigsaw/, 'gift-puzzle'], [/cactus|plant|succulent/, 'gift-cactus'], [/scale/, 'gift-scale'], [/blanket|throw|quilt/, 'gift-blanket'],
+  [/toaster/, 'gift-toaster'], [/mug|cup|glass/, 'gift-mug'], [/sock/, 'gift-socks'], [/scarf|scarves/, 'gift-scarf'], [/paddle|racket/, 'gift-paddle'], [/flamingo/, 'flamingo-lawn']];
+const propFor = (item) => PROPS.find(([re]) => re.test(item.toLowerCase()))?.[1] || 'gift-watching';
 
 // ---- talking to the desk
 const tz = encodeURIComponent(Intl.DateTimeFormat().resolvedOptions().timeZone || '');
@@ -89,8 +107,8 @@ function dueBlock(q, id) {
 const steps = {
   async read(d) {
     current = { ...d }; tone = 'warm'; markTone();
-    const flamingo = /flamingo sweater/.test(d.item); const prop = $('#on-desk');
-    prop.dataset.art = flamingo ? 'sweater' : 'gifts'; prop.style.backgroundImage = ''; prop.hidden = false; prop.classList.remove('drop'); void prop.offsetWidth; prop.classList.add('drop'); await mould($('.scene')); prop.style.backgroundImage = `url(/art/${prop.dataset.art}.webp)`;
+    const prop = $('#on-desk');
+    prop.dataset.art = propFor(d.item); prop.style.backgroundImage = ''; prop.hidden = false; prop.classList.remove('drop'); void prop.offsetWidth; prop.classList.add('drop'); await mould($('.scene')); prop.style.backgroundImage = `url(/art/${prop.dataset.art}.webp)`;
     $('#receipt').replaceChildren(); $('#counter').hidden = false; $('#note').hidden = $('#regift').hidden = $('.again').hidden = true; $('#verdict').replaceChildren(); $('#house-form').hidden = true;
     const rows = [['Item', cap(d.item)], ['Problem', d.reason && cap(d.reason)], ['From', d.giver], ['Store', d.store], ['Paid', d.price && `$${d.price.toFixed(2)}`], ['Bought', d.purchaseDate && niceDate(d.purchaseDate)]];
     print(el('div', {}, el('h2', {}, 'Merry Returnmas'), el('p', { className: 'where' }, 'North Pole, Florida'), el('dl', {}, ...rows.flatMap(([k, v]) => [el('dt', {}, k), el('dd', { id: `row-${k.toLowerCase()}` }, v || "didn't say")]))));

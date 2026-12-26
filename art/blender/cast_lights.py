@@ -40,10 +40,10 @@ def _(b):
 @light('sign-open', 'OPEN, unfortunately')
 def _(b):
     b.add('gold', T([(-1.3, .5), (0, 1.7), (1.3, .5)], .04), v=.025)
-    b.add('purple', B(0, 0, 3.6, 1.5, .4, r=b.wob(2)), smooth=4)
-    b.word('OPEN', 0, .15, .8, 'lime', .13, -.3, .92)
-    b.word('SADLY', 0, -.5, .28, 'yellow', .045, -.28)
-    b.dots('yellow', [(-1.65 + i * .3, s * .68) for i in range(12) for s in (-1, 1)], .07, -.24, 'glow')
+    b.add('purple', B(0, -.12, 3.8, 2.1, .4, r=b.wob(2)), smooth=4)
+    b.word('OPEN', 0, .22, .8, 'lime', .12, -.3, .96)
+    b.word('SADLY', 0, -.72, .36, 'white', .05, -.28, 1.15)
+    b.dots('yellow', [(-1.72 + i * .313, -.12 + s * .97) for i in range(12) for s in (-1, 1)], .07, -.24, 'glow')
 
 
 @light('bulb-face', 'Not the brightest')
@@ -115,7 +115,7 @@ def _(b):
     b.add('brown', T([(0, -2.1), (.05, .4)], .16, .13))
     with b.at(0, .75, -.1, 5 + b.wob(1.5)):
         b.add('yellow', PL([(-1.9, .8), (1.1, .8), (1.1, 1.2), (2.1, 0), (1.1, -1.2), (1.1, -.8), (-1.9, -.8)], .4), smooth=3)
-        b.word('NO', -.45, .38, .56, 'red', .09, -.26); b.word('REFUNDS', -.32, -.35, .42, 'red', .06, -.26, .88)
+        b.word('NO', -.3, .36, .5, 'red', .075, -.26); b.word('REFUNDS', -.3, -.4, .38, 'red', .05, -.26, 1.0, 3)
     b.add('snow', E(0, -2.1, .8, .24, .5), E(-.6, 1.6, .7, .16, .3, y=-.1), lump=.07)
 
 
@@ -130,10 +130,10 @@ def _(b):
 
 @light('tinsel-boa', 'Tinsel, shedding')
 def _(b):
-    line = curve_([(-1.8, 1.0), (-1.0, -.6), (0, .6), (1.0, -.6), (1.8, 1.0)], 46)
+    line = curve_([(-1.8, 1.0), (-1.0, -.6), (0, .6), (1.0, -.6), (1.8, 1.0)], 90)
     for i, (x, z) in enumerate(line):
-        c = ('gold', 'red', 'lime', 'hot')[i % 4]
-        b.add(c, *[T([(x, z), (x + .42 * math.cos(a), z + .42 * math.sin(a), b.rnd.uniform(-.3, .2))], .05, .03) for a in [b.rnd.uniform(0, 6.3) + b.wob(.1, k) for k in range(5)]], v=.03, lump=.01, smooth=1)
+        c = ('gold', 'red', 'lime', 'sky')[i // 9 % 4]
+        b.add(c, *[T([(x, z), (x + .45 * math.cos(a), z + .45 * math.sin(a), b.rnd.uniform(-.35, .2))], .06, .04) for a in [b.rnd.uniform(0, 6.3) + b.wob(.1, k) for k in range(5)]], v=.03, lump=.01, smooth=1)
     b.add('gold', *[T([(x, -1.3 - .1 * i), (x + .3, -1.25 - .1 * i + b.wob(.04))], .045) for i, x in enumerate((-.9, -.1, .7))], v=.03)
 
 
