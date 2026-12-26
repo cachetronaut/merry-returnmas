@@ -40,3 +40,16 @@ Calls I made while building, and why. Newest stage last.
 - **What lands on the desk matches what you typed.** Each of the 20 samples has its own model. Anything Flo doesn't recognise becomes the gift that watches you.
 - **What it cost.** 185 renders, redos included, took about 1.5 CPU-hours. Fly's own estimate for the Sprite this month is $0.09, before credits. That includes setup and the proof runs, and Fly's records can lag.
 - **One model was replaced for looking like somebody else's.** A pineapple with a front door became a lighthouse.
+
+## Stage 4 (Dec 26, 2026): fake buttons, noise and jokes
+
+- **Three fake buttons under the desk, then three under each shop.** That makes 24, and there's always one near your thumb. They wear a white "fake!" tag and never the yellow one.
+- **Fake buttons can't do anything.** Their file never talks to the desk or the internet. They draw on a layer you can click through, and "Undo Christmas" only spins the shops, never the desk.
+- **Flo comments on fake buttons only when no return is running**, so they can't talk over a deadline.
+- **Every shelf item can be tapped.** I added this. A joke for each of 150 things needed somewhere to be told, so tapping one prints a slip. If somebody returns the same thing for real, the same joke is in her pile.
+- **One yellow tag per shop sign, "these all work!"** A tag on each of 150 items hid the clay.
+- **The noise piles up on purpose.** Each fake button lets one more tune in, up to eight. They leave after 25 quiet seconds. There is a ceiling of about 600 sounds at once, so phones don't choke.
+- **Eight tunes, all public domain, all played by code.** For The Twelve Days I used only the first-day verse and left out the "five golden rings" flourish, which was added in 1909. Nothing is recorded or sampled.
+- **I rewrote 7 of the older jokes** that were only fine.
+- **A bug from stage 3, found and fixed.** An approved regift showed an error instead of Flo's yes, because the picture it asked for had been renamed. The proof now presses that button on a real page.
+- **The proof now opens a real page** in the Chrome already on this Mac. The Sprite has no Chrome, so for the Sprite I run it from here through a private tunnel.
