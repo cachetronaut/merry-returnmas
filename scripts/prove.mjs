@@ -1,5 +1,6 @@
 // Drives the real server through the "Done means" list and prints what happened. Not a unit test in sight.
 // Run: npm run prove      (starts its own servers on spare ports with throwaway data, then cleans up)
+//      DESK=http://127.0.0.1:8080 npm run prove      (against a desk that is already running; it sweeps up after itself)
 import { spawn } from 'node:child_process';
 import { mkdtemp, readFile, rm } from 'node:fs/promises';
 import os from 'node:os';
@@ -34,7 +35,9 @@ function visitor(base) {
 }
 
 try {
-  const base = await open(8191);
+  // DESK=http://127.0.0.1:8080 drives a desk that's already open, such as the one on the Sprite.
+  const base = process.env.DESK || await open(8191);
+  console.log(`Driving ${process.env.DESK ? `the desk already open at ${base}` : 'a fresh copy of the server'}`);
   const v = visitor(base);
   await v.json('desk');
 
@@ -109,6 +112,8 @@ try {
   await roast.bring({ sample: 'fruitcake' }); void j1;
   const a = await roast.bring({ sample: 'candle-warmer' }); const b = await w.bring({ sample: 'candle-warmer' });
   show([after, a].some((x) => x.joke.joke.style === 'roast') && b.joke.joke.style === 'pun' && first.joke.joke.style === 'pun', 'six groans at an insult get you an insult next', a.joke.line);
+
+  if (process.env.DESK) for (const x of [v, w, roast]) await x.json('reset', {});
 
   head('When a connector is down, Flo says so');
   const c = visitor(await open(8192, { STANDIN_BREAK: 'box,pinecone' })); await c.json('desk');
