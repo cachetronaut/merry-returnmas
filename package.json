@@ -1,0 +1,11 @@
+{
+  "name": "merry-returnmas",
+  "private": true,
+  "type": "module",
+  "description": "A Christmas returns desk in North Pole, Florida, staffed by a flamingo.",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node server.mjs",
+    "prove": "node scripts/prove.mjs"
+  }
+}

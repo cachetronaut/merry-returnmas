@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Merry Returnmas: the Christmas returns desk in North Pole, Florida</title>
+<meta name="description" content="Show Flo a gift you don't want. She finds the return deadline, files the receipt and writes the thank-you note.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#d8107a">
+<link rel="icon" href="data:,">
+<link rel="preload" href="/art/standins.json" as="fetch" crossorigin>
+<link rel="preload" href="/art/flo.webp" as="image">
+<link rel="preload" href="/art/logo.webp" as="image">
+<link rel="preload" href="/fonts/gluten.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<script type="module" src="/app.js"></script>
+</head>
+<body>
+<div class="ticker" aria-hidden="true"><p id="ticker">WELCOME TO NORTH POLE, FLORIDA ☃ IT IS 84 DEGREES AND SNOWING ☃ NO REFUNDS ON WEATHER ☃ PLEASE DO NOT FEED THE GATORS, THEY HAVE EGGNOG ☃ FLO IS NOT MAD, THAT IS HER FACE ☃ WELCOME TO NORTH POLE, FLORIDA ☃ IT IS 84 DEGREES AND SNOWING ☃ NO REFUNDS ON WEATHER ☃ PLEASE DO NOT FEED THE GATORS, THEY HAVE EGGNOG ☃ FLO IS NOT MAD, THAT IS HER FACE ☃ </p></div>
+
+<main>
+<header class="hero">
+  <h1><span class="sr">Merry Returnmas, the Christmas returns desk</span><i class="clay logo" data-art="logo"></i></h1>
+  <i class="clay bulbs" data-art="bulbs"></i>
+  <div class="scene" role="img" aria-label="Flo Mingo, a flamingo in an ugly green sweater, at a leopard-print returns desk in the snow, between a shirtless Santa and a melting snowman.">
+    <i class="clay sun" data-art="sun"></i>
+    <i class="clay palm a" data-art="palm"></i><i class="clay palm b" data-art="palm"></i><i class="clay palm c" data-art="palm"></i><i class="clay palm d" data-art="palm"></i>
+    <i class="clay bird a" data-art="flamingo"></i><i class="clay bird b" data-art="flamingo"></i><i class="clay bird c" data-art="flamingo"></i><i class="clay bird d" data-art="flamingo"></i>
+    <i class="clay flo" data-art="flo"></i>
+    <i class="clay desk" data-art="desk"></i>
+    <i class="clay ding" data-art="bell"></i>
+    <i class="clay item" id="on-desk" data-art="sweater" hidden></i>
+    <i class="clay sign" data-art="sign"></i>
+    <i class="clay snowman" data-art="snowman"></i>
+    <i class="clay santa" data-art="santa"></i>
+    <i class="clay gifts" data-art="gifts"></i>
+    <i class="clay snow" data-art="snow"></i>
+  </div>
+  <div class="hem" aria-hidden="true"></div>
+  <div class="start">
+    <p class="pitch">Unwanted gift? Flo finds the return deadline, files the receipt and writes the thank-you note anyway.</p>
+    <div class="pair">
+      <button class="works red big" id="sample">Return a sample gift</button>
+      <button class="works green big" id="own-open" aria-expanded="false" aria-controls="own">Use my own receipt</button>
+    </div>
+  </div>
+</header>
+
+<form id="own" class="slab white" hidden>
+  <h2>Show Flo the damage</h2>
+  <label for="line">What is it, who's it from, and what's wrong with it?</label>
+  <textarea id="line" rows="3" maxlength="500" placeholder="candle warmer from Aunt Linda, Target, $24, bought Dec 5, already have three"></textarea>
+  <label class="works teal file" for="file"><span id="file-name">Add a receipt photo or PDF</span><input id="file" type="file" accept="image/*,application/pdf"></label>
+  <label for="voice-sample">How do you write? Paste a text you'd send <span class="soft">(optional, so the note sounds like you)</span></label>
+  <textarea id="voice-sample" rows="2" maxlength="600" placeholder="omg thank you!! see you sunday xo"></textarea>
+  <p class="oops" id="own-oops" role="alert"></p>
+  <button class="works red big" type="submit">Show it to Flo</button>
+</form>
+
+<section id="counter" hidden aria-label="Your return">
+  <article class="slab paper receipt" id="receipt"></article>
+  <article class="slab pink note" id="note" hidden>
+    <h2>Your thank-you note</h2>
+    <p class="soft">It never mentions the return. Flo doesn't send it. You do.</p>
+    <div class="slab paper letter" id="letter"></div>
+    <div class="row">
+      <button class="works teal" id="copy">Copy the note</button>
+      <button class="works teal" id="print">Print the note</button>
+    </div>
+    <div class="row" id="tones" role="group" aria-label="Change how the note sounds">
+      <button class="works yellow" data-tone="warm" aria-pressed="true">Warm</button>
+      <button class="works yellow" data-tone="short" aria-pressed="false">Short</button>
+      <button class="works yellow" data-tone="extra" aria-pressed="false">Way too much</button>
+    </div>
+  </article>
+  <article class="slab teal regift" id="regift" hidden>
+    <h2>Or give it to somebody else</h2>
+    <p>Who's getting the <b id="regift-item">gift</b>? Flo checks they aren't the one who gave it to you.</p>
+    <div class="row people" id="people"></div>
+    <form class="ask" id="regift-form"><label for="to">Somebody else</label><input id="to" maxlength="40" autocomplete="off" placeholder="Name"><button class="works red">Ask Flo</button></form>
+    <form class="ask" id="house-form" hidden><label for="with"><span id="house-who"></span> is new here. Who do they live with?</label><input id="with" maxlength="40" autocomplete="off" placeholder="Their husband, Gary"><button class="works red">Tell Flo</button></form>
+    <div id="verdict" role="status"></div>
+  </article>
+  <div class="row again"><button class="works red big" id="another">Return another sample</button><button class="works green big" id="own-again">Use my own receipt</button></div>
+</section>
+
+<section class="slab green board" aria-labelledby="board-title">
+  <h2 id="board-title">Flo is counting the days</h2>
+  <ul id="board"></ul>
+  <p>Want your own calendar to nag you too? This private link keeps itself up to date.</p>
+  <div class="row"><a class="works yellow" id="cal">Add to my calendar</a><button class="works yellow" id="cal-copy">Copy the calendar link</button></div>
+</section>
+
+<footer class="slab white">
+  <p class="visits">You are visitor number <b id="visits">0000001</b></p>
+  <p id="mode-note"></p>
+  <p>This desk is a demo with an invented family. It sweeps itself clean a day after you open it, uploads included.</p>
+  <button class="works yellow" id="reset">Sweep my desk now</button>
+</footer>
+</main>
+
+<aside class="says bar" aria-label="Flo">
+  <i class="clay face" data-art="flo"></i>
+  <p id="says" aria-live="polite">Next! Show me what they gave you.</p>
+  <button class="works yellow" id="mute" aria-pressed="false">Mute</button>
+</aside>
+<div id="siren" hidden><i class="clay" data-art="siren"></i></div>
+</body>
+</html>

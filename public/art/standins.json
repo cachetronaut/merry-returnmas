@@ -1,0 +1,137 @@
+{
+ "flo": {
+  "w": 440,
+  "h": 582,
+  "poses": 3
+ },
+ "santa": {
+  "w": 300,
+  "h": 438,
+  "poses": 3
+ },
+ "snowman": {
+  "w": 270,
+  "h": 376,
+  "poses": 3
+ },
+ "palm": {
+  "w": 260,
+  "h": 486,
+  "poses": 3
+ },
+ "flamingo": {
+  "w": 160,
+  "h": 261,
+  "poses": 3
+ },
+ "sun": {
+  "w": 220,
+  "h": 220,
+  "poses": 3
+ },
+ "desk": {
+  "w": 860,
+  "h": 308,
+  "poses": 3
+ },
+ "sign": {
+  "w": 380,
+  "h": 170,
+  "poses": 3
+ },
+ "bell": {
+  "w": 130,
+  "h": 112,
+  "poses": 3
+ },
+ "gifts": {
+  "w": 360,
+  "h": 192,
+  "poses": 3
+ },
+ "sweater": {
+  "w": 300,
+  "h": 274,
+  "poses": 3
+ },
+ "siren": {
+  "w": 200,
+  "h": 200,
+  "poses": 3
+ },
+ "bulbs": {
+  "w": 860,
+  "h": 108,
+  "poses": 3
+ },
+ "snow": {
+  "w": 860,
+  "h": 143,
+  "poses": 3
+ },
+ "logo": {
+  "w": 800,
+  "h": 367,
+  "poses": 3
+ },
+ "slab-green": {
+  "w": 440,
+  "h": 440,
+  "poses": 1
+ },
+ "slab-pink": {
+  "w": 440,
+  "h": 440,
+  "poses": 1
+ },
+ "slab-paper": {
+  "w": 440,
+  "h": 440,
+  "poses": 1
+ },
+ "slab-white": {
+  "w": 440,
+  "h": 440,
+  "poses": 1
+ },
+ "slab-teal": {
+  "w": 440,
+  "h": 440,
+  "poses": 1
+ },
+ "bar-red": {
+  "w": 420,
+  "h": 111,
+  "poses": 1
+ },
+ "bar-green": {
+  "w": 420,
+  "h": 111,
+  "poses": 1
+ },
+ "bar-yellow": {
+  "w": 420,
+  "h": 111,
+  "poses": 1
+ },
+ "bar-teal": {
+  "w": 420,
+  "h": 111,
+  "poses": 1
+ },
+ "bar-white": {
+  "w": 420,
+  "h": 111,
+  "poses": 1
+ },
+ "tinsel": {
+  "w": 480,
+  "h": 72,
+  "poses": 1
+ },
+ "wall": {
+  "w": 480,
+  "h": 480,
+  "poses": 1
+ }
+}
