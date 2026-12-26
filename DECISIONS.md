@@ -38,3 +38,5 @@ Calls I made while building, and why. Newest stage last.
 - **150 are counted.** The logo, the desk and the snowbank are extra, and don't count.
 - **Panels, buttons and wallpaper stay as the lit SVG clay from stage 1.** They stretch to fit text, which a rendered picture does badly.
 - **What lands on the desk matches what you typed.** Each of the 20 samples has its own model. Anything Flo doesn't recognise becomes the gift that watches you.
+- **What it cost.** 185 renders, redos included, took about 1.5 CPU-hours. Fly's own estimate for the Sprite this month is $0.09, before credits. That includes setup and the proof runs, and Fly's records can lag.
+- **One model was replaced for looking like somebody else's.** A pineapple with a front door became a lighthouse.
