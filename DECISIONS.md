@@ -53,3 +53,4 @@ Calls I made while building, and why. Newest stage last.
 - **I rewrote 7 of the older jokes** that were only fine.
 - **A bug from stage 3, found and fixed.** An approved regift showed an error instead of Flo's yes, because the picture it asked for had been renamed. The proof now presses that button on a real page.
 - **The proof now opens a real page** in the Chrome already on this Mac. The Sprite has no Chrome, so for the Sprite I run it from here through a private tunnel.
+- **Review 2 (GPT-6.3 Astra, design and use only): "Ship it. Keep the excess."** Three findings, all taken. A fake button's answer now shows on top of whatever the last one left on screen. HOOOOONK fits on its clay. The bell, siren and alarm clock got better jokes, which is to say worse ones.

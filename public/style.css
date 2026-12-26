@@ -120,6 +120,7 @@ textarea, input:not([type=file]) { width: 100%; padding: 10px 12px; font: 700 17
 .fake.red { border-image-source: url(/art/bar-red.webp); } .fake.green { border-image-source: url(/art/bar-green.webp); } .fake.teal { border-image-source: url(/art/bar-teal.webp); } .fake.yellow { border-image-source: url(/art/bar-yellow.webp); }
 .fake.red, .fake.green { color: #fff; text-shadow: 0 2px 0 #0007, 0 0 5px #0008; }
 .fake::after { content: 'fake!' / ''; position: absolute; right: -13px; top: -25px; padding: 2px 9px 1px; font: 700 13px/1.3 var(--hand); color: #35062a; text-shadow: none; background: #fff; border-radius: 6px 10px 5px 11px; rotate: 7deg; box-shadow: inset -2px -3px 3px #b9a6b588, 1px 3px 3px #30042688; pointer-events: none; }
+.fake.on { z-index: 15; } /* its answer shows over whatever the last one left lying about */
 .fake.bare::after { visibility: hidden; }
 .fake .clay { flex: none; height: 44px; max-width: 64px; margin: -8px 0 -8px -4px; pointer-events: none; }
 .fake.bitten { mask: radial-gradient(circle 15px at 100% 22%, #0000 97%, #000) , radial-gradient(circle 17px at 100% 56%, #0000 97%, #000), radial-gradient(circle 14px at 100% 88%, #0000 97%, #000); mask-composite: intersect; }

@@ -61,7 +61,7 @@ export const FAKES = [
     move(t, [{ clipPath: 'inset(100% 0 0 0)', transform: 'translateY(110px)' }, { clipPath: 'inset(0)', transform: 'none', offset: 0.22, easing: 'linear' }, { clipPath: 'inset(0)', transform: 'none', offset: 0.75 }, { clipPath: 'inset(0)', transform: 'translate(60px, 110vh) rotate(70deg)' }], 3000, { easing: 'steps(9)' });
   }],
   ['Make it 110% bigger', 'green', 'percent', 'It was the right size before. Nobody listens.', (b, told) => {
-    fx('inflate'); told(['BIGGER', 'BIGGER', 'pop'], 600); b.style.zIndex = 5;
+    fx('inflate'); told(['BIGGER', 'BIGGER', 'pop'], 600);
     act(b, [{ transform: 'none' }, { transform: 'scale(1.35)', offset: 0.17 }, { transform: 'scale(1.28)', offset: 0.22 }, { transform: 'scale(1.8)', offset: 0.36 }, { transform: 'scale(1.7)', offset: 0.42 }, { transform: 'scale(2.3)', offset: 0.55 }, { transform: 'scale(.1)', offset: 0.58 }, { transform: 'scale(.1)', offset: 0.8 }, { transform: 'scale(1.12)', offset: 0.94 }, { transform: 'none' }], 2200);
   }],
   // under the palms
@@ -79,7 +79,7 @@ export const FAKES = [
     if (n === 5) { b.style.translate = ''; told(['Fine. You win. This is all I do.']); return; }
     told([['Too slow'], ['Nope'], ['Over here'], ['Getting tired']][n - 1]);
     const row = b.parentElement; const home = b.offsetLeft - row.offsetLeft; // it never leaves the row, it just isn't where you left it
-    const x = n % 2 === (home < row.offsetWidth / 3 ? 1 : 0) ? row.offsetWidth - b.offsetWidth : 0; b.style.zIndex = 5; b.style.translate = `${x - home}px ${[62, 70, 60, 68][n - 1]}px`; // below its row, so it's never on top of another button
+    const x = n % 2 === (home < row.offsetWidth / 3 ? 1 : 0) ? row.offsetWidth - b.offsetWidth : 0; b.style.translate = `${x - home}px ${[62, 70, 60, 68][n - 1]}px`; // below its row, so it's never on top of another button
     clearTimeout(b.nap); b.nap = setTimeout(() => { b.runs = 0; b.style.translate = ''; }, 9000);
   }],
   // under the gifts
@@ -140,7 +140,7 @@ export function openFakes({ manifest, still, say }) {
     const b = Object.assign(document.createElement('button'), { type: 'button', className: `fake ${colour}`, tabIndex: -1 }); b.setAttribute('aria-hidden', 'true');
     const words = document.createElement('span'); words.textContent = label; b.append(words); if (art) { const i = document.createElement('i'); i.className = 'clay'; i.dataset.art = art; b.prepend(i); }
     let turn = 0;
-    const told = async (lines, each = 1500) => { const mine = ++turn; if (!b.style.width) { b.style.width = `${b.offsetWidth}px`; b.style.height = `${b.offsetHeight}px`; } for (const l of lines) { if (mine !== turn) return; words.textContent = l; await wait(each); } await wait(900); if (mine === turn) { words.textContent = label; b.style.width = b.style.height = ''; } }; // same size while it talks, so the page doesn't jump
+    const told = async (lines, each = 1500) => { const mine = ++turn; if (!b.style.width) { b.style.width = `${b.offsetWidth}px`; b.style.height = `${b.offsetHeight}px`; } b.classList.add('on'); for (const l of lines) { if (mine !== turn) return; words.textContent = l; const spill = b.scrollWidth - b.clientWidth; if (spill > 0) { b.style.width = `${b.offsetWidth + spill + 8}px`; b.style.marginInline = `${-(spill + 8) / 2}px`; } await wait(each); } await wait(900); if (mine === turn) { words.textContent = label; b.style.width = b.style.height = b.style.marginInline = ''; b.classList.remove('on'); } }; // same size while it talks, so the page doesn't jump
     b.onclick = () => { wake(); pileOn(); say(flo); go(b, told); };
     return b;
   });

@@ -71,7 +71,7 @@ export const JOKES = {
   wave: "What did the ocean say when you walked in? Nothing. It just waved. Then it froze, and now it's awkward.",
   // Returned to Sender
   'gift-air-fryer': "You got an air fryer for the holidays and you're bringing it back? Merry Crisp-mas.",
-  'gift-alarm-clock': "You waited till now to bring back an alarm clock? You snooze, you lose.",
+  'gift-alarm-clock': "I never needed an alarm clock, hon. I'm a flamingo. I'm up at the crack of prawn.",
   'gift-blanket': "There you are with the blanket. I weighted for you all morning.",
   'gift-bookshelf': "I'd love to help you put the bookshelf together, but this week I'm all booked.",
   'gift-boomerang': "What do you call a boomerang that won't come back? A stick. What do you call one that will? A customer.",
@@ -117,7 +117,7 @@ export const JOKES = {
   turtle: "The mail's seven years late, but be nice. The turtle works from home. He works from inside it.",
   'uncle-gary': "Uncle Gary says your gift came from the bottom of his heart. It came from the bottom of his boat. He's a little dinghy.",
   // Lights, Mostly Working
-  bell: "You're returning the desk bell? Hm. That rings a. Well. It used to.",
+  bell: "You want to know what's wrong with this bell? So do I, hon. Nothing about it rings a bell.",
   'bulb-face': "You're returning one light bulb? How many of you did it take?",
   bulbs: "You say these lights keep going out? Good for them. They make a lovely couple, and one of them's a tooth.",
   'candy-pole': "Can you return the North Pole? I asked everybody in line. I took a poll. It said no.",
@@ -132,7 +132,7 @@ export const JOKES = {
   'sign-norefunds': "I can't refund the weather, hon. Best I can do is a rain check.",
   'sign-open': "The sign says we're open. The door isn't open. The door's ajar. No wonder nobody can get in.",
   sign: "You want to return the RETURNS sign? Ooh. That's a bad sign.",
-  siren: "It goes off when you regift. Wee-oo, wee-oo. As in, wee-oo saw that.",
+  siren: "You're returning the siren? Don't be alarmed. That's his job.",
   'star-topper': "The star came second, so he lost the job on top of the tree. It's all right. He's branching out.",
   'tinsel-boa': "The tinsel's been shedding all week and it can't swallow. Doctor says it's tinsel-itis.",
   'traffic-light': "I don't know what's wrong with the traffic light. I didn't look. It was changing.",
