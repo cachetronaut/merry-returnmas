@@ -5,7 +5,10 @@ import { spawn } from 'node:child_process';
 import { mkdtemp, readFile, rm } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
+import { BANK, BY_REASON, GENERIC } from '../lib/connectors/standin-jokes.mjs';
+import { JOKES } from '../public/jokes.js';
 import { SAMPLES } from '../samples/samples.mjs';
+import { provePage } from './prove-page.mjs';
 
 const root = path.join(import.meta.dirname, '..');
 const dir = await mkdtemp(path.join(os.tmpdir(), 'returnmas-'));
@@ -124,6 +127,16 @@ try {
   const shelf = {}; cast.forEach(([, m]) => { shelf[m.kind] = (shelf[m.kind] || 0) + 1; });
   show(Object.values(shelf).join() === '30,20,15,25,20,20,20', 'every shelf is full', Object.entries(shelf).map(([k, n]) => `${k} ${n}`).join(', '));
 
+  head('A joke for everything on the shelves');
+  const others = [...BANK.flatMap((b) => b.jokes), ...Object.values(BY_REASON).flat(), ...GENERIC].map((j) => j.text);
+  const all = [...Object.values(JOKES), ...others].map((t) => t.toLowerCase().replace(/[^a-z0-9]+/g, ' '));
+  show(cast.every(([n]) => JOKES[n]) && Object.keys(JOKES).length === 150, 'all 150 have one');
+  show(new Set(all).size === all.length, 'no repeats, counting the ones she tells at the desk', `${all.length} jokes, ${new Set(all).size} different`);
+  // About its own thing: names it, or (for the few listed) names what it's known for.
+  const known = { sign: /RETURNS sign/, 'sweater-candy-canes': /cane/, 'sweater-hoodie': /hoodie/, 'sweater-ohno': /OH NO/, 'sweater-stretched': /sleeves/, 'sweater-tank': /sleeve/, 'sweater-tiny': /XL/, 'sweater-two-neck': /neck and neck/, 'sweater-gift-wrap': /wrap/, 'flamingo-jogger': /jogger/, 'flamingo-shades': /Sunglasses/, 'flamingo-ring': /ring/, 'flamingo-skis': /skier/, 'flamingo-tangled': /lights/, 'flamingo-tutu': /tutu/, 'flamingo-two-heads': /Two heads/, 'flamingo-upside-down': /head first/, 'flamingo-buff': /arm day/, 'flamingo-asleep': /asleep/, 'coconuts-caroling': /coconuts/, 'palm-stump': /stumped/, 'gift-leaky-palm': /palm/, 'gift-puzzle': /three to five years/, 'gift-slippers': /loafers/, 'gift-watching': /gift/, 'mrs-claus': /Mrs. Claus/, 'penguin-tourist': /penguin/, raccoon: /garbage/, flo: /Flo/, snowman: /meltdown/, 'bulb-face': /light bulb/, bulbs: /lights/, 'candy-pole': /North Pole/, 'sign-hono': /HO HO NO/, 'sign-norefunds': /refund the weather/, 'sign-open': /open/, siren: /Wee-oo/, 'burst-wow': /WOW/, 'coin-slot': /apologies/, percent: /percent off/, stamper: /stamp/, 'thumbs-down': /thumbs down/, unplugged: /plugged in/, umbrella: /umbrella/ };
+  const astray = Object.entries(JOKES).filter(([n, t]) => !(known[n]?.test(t) || n.split('-').some((x) => x.length > 2 && !['gift', 'sweater', 'sign', 'tag'].includes(x) && t.toLowerCase().includes(x.replace(/s$/, ''))))).map(([n]) => n);
+  show(!astray.length, 'each one is about its own item', astray.join() || '150 of 150');
+
   if (process.env.DESK) for (const x of [v, w, roast]) await x.json('reset', {});
 
   head('When a connector is down, Flo says so');
@@ -133,7 +146,7 @@ try {
   const no = await c.json('regift', { giftId: r.done.id, to: 'Marcus' });
   show(!no.ok && no.kind === 'cannot-check', "no regift she can't check", no.line);
 
-  head('Not built yet: 24 fake buttons, the full sound (stage 4)');
+  await provePage(base, show, head);
 } catch (e) { bad++; console.error(e); } finally {
   running.forEach((p) => p.kill());
   await rm(dir, { recursive: true, force: true });

@@ -1,11 +1,14 @@
-import { fx, isMuted, nowPlaying, setMuted, setUrgency, speak, wake } from './sound.js';
+import { openFakes } from './fakes.js';
+import { JOKES } from './jokes.js';
+import { propFor } from './props.js';
+import { EFFECTS, fx, isMuted, nowPlaying, setMuted, setUrgency, speak, TUNES, wake } from './sound.js';
 
 const $ = (s) => document.querySelector(s);
 const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids.filter((k) => k != null)); return e; };
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const cap = (s) => (s ? s[0].toUpperCase() + s.slice(1) : s);
 const niceDate = (d) => new Date(`${d}T00:00:00Z`).toLocaleDateString('en-US', { timeZone: 'UTC', month: 'long', day: 'numeric', year: 'numeric' });
-window.returnmas = { nowPlaying }; // so anyone can check that Mute means mute
+window.returnmas = { nowPlaying, fx, EFFECTS, TUNES }; // so anyone can check that Mute means mute
 
 // ---- clay: pictures load as they come near the screen, and hold still when they leave it
 const sizes = fetch('/art/manifest.json').then((r) => r.json());
@@ -27,20 +30,29 @@ mould();
 // ---- the strip mall: every clay model in the manifest, one shop per kind
 const SHOPS = { sweater: 'Ugly Sweater Outlet', flamingo: 'Flamingos, Flamingos, Flamingos', tropical: 'Snowbird Travel', gift: 'Returned to Sender', staff: 'Now Hiring (please)', light: 'Lights, Mostly Working', stamp: 'Buttons & Regrets' };
 sizes.then((all) => {
-  $('#shelves').replaceChildren(...Object.entries(SHOPS).map(([kind, shop]) => el('section', { className: 'shop' }, el('h3', {}, shop), el('ul', {},
+  const fakes = openFakes({ manifest: sizes, still: calm, say: (line) => { if (!busy) say(line); } }); // never talks over a real return
+  const three = () => fakes.splice(0, 3);
+  $('#fakes').append(...three());
+  $('#shelves').replaceChildren(...Object.entries(SHOPS).flatMap(([kind, shop]) => [el('section', { className: 'shop' }, el('h3', {}, shop), el('ul', {},
     ...Object.entries(all).filter(([, m]) => m.kind === kind).map(([name, { w, h, label }]) => {
       const c = clay(name); c.style.width = `${Math.min(1, w / h) * 100}%`;
-      return el('li', { className: w / h > 3 ? 'wide' : '' }, el('div', {}, c), label);
-    })))));
-  mould($('#shelves'));
+      const b = el('button', { type: 'button', className: 'tile' }, el('div', {}, c), label); b.dataset.tile = name; b.onclick = () => takeBack(name, label, b);
+      return el('li', { className: w / h > 3 ? 'wide' : '' }, b);
+    }))), el('div', { className: 'fakes', ariaHidden: 'true' }, ...three())]));
+  mould($('#fakes')); mould($('#shelves'));
 });
 
-// ---- what lands on the desk looks like what you typed
-const PROPS = [[/flamingo.*sweater|sweater.*flamingo/, 'sweater-flamingo'], [/cardigan/, 'sweater-cardigan'], [/hoodie/, 'sweater-hoodie'], [/sweater|jumper|pullover/, 'sweater-ohno'], [/candle|warmer/, 'gift-candle-warmer'], [/boomerang/, 'gift-boomerang'], [/karaoke|microphone/, 'gift-microphone'],
-  [/fryer/, 'gift-air-fryer'], [/jeans|pants|trousers/, 'gift-jeans'], [/shel(f|ves)|bookcase/, 'gift-bookshelf'], [/headphone|earbud|headset/, 'gift-headphones'], [/palm|inflatable/, 'gift-leaky-palm'], [/lobster|crab/, 'gift-lobster'], [/cake|cookie|chocolate/, 'gift-fruitcake'], [/slipper|shoe|boot/, 'gift-slippers'],
-  [/waffle|griddle/, 'gift-waffle-iron'], [/yoga|\bmat\b|\brug\b/, 'gift-yoga-mat'], [/clock|watch/, 'gift-alarm-clock'], [/umbrella/, 'gift-umbrella'], [/puzzle|jigsaw/, 'gift-puzzle'], [/cactus|plant|succulent/, 'gift-cactus'], [/scale/, 'gift-scale'], [/blanket|throw|quilt/, 'gift-blanket'],
-  [/toaster/, 'gift-toaster'], [/mug|cup|glass/, 'gift-mug'], [/sock/, 'gift-socks'], [/scarf|scarves/, 'gift-scarf'], [/paddle|racket/, 'gift-paddle'], [/flamingo/, 'flamingo-lawn']];
-const propFor = (item) => PROPS.find(([re]) => re.test(item.toLowerCase()))?.[1] || 'gift-watching';
+// Tap anything on a shelf and Flo takes it back, with its own joke. It never touches your real returns.
+const AFTER = ['Next!', "I'm here all week. It's a lease.", "Don't clap. It only encourages me.", 'That one took me a year.', 'You can groan. Everybody groans.', "I don't write them. I do write them."];
+let slipOff; let tapped = 0;
+function takeBack(name, label, tile) {
+  wake(); const quiet = tapped % 7 === 6; // one in seven gets the silence it deserves
+  fx(['kaching', 'squawk', 'boing'][tapped % 3]); fx(quiet ? 'crickets' : 'rimshot', 900); if (!quiet) fx('groan', 1900);
+  if (!calm) tile.firstChild.animate([{ transform: 'none' }, { transform: 'scale(1.25, .75)' }, { transform: 'translateY(-26px) rotate(14deg)' }, { transform: 'rotate(-9deg)' }, { transform: 'none' }], 620);
+  const slip = el('div', { className: 'slab paper slip' }, clay(name), el('div', {}, el('small', {}, `Returned: ${label}`), el('p', {}, JOKES[name])));
+  $('#slip').replaceChildren(slip); mould($('#slip')); if (!busy) say(AFTER[tapped % AFTER.length]); tapped += 1;
+  clearTimeout(slipOff); slipOff = setTimeout(() => { $('#slip').replaceChildren(); }, 7000);
+}
 
 // ---- talking to the desk
 const tz = encodeURIComponent(Intl.DateTimeFormat().resolvedOptions().timeZone || '');
@@ -199,7 +211,7 @@ async function regift(to) {
   if (!current?.id) return; wake();
   try {
     const r = await ask('regift', { giftId: current.id, to });
-    const box = el('div', { className: `verdict bar ${r.ok ? 'yellow' : 'red stop'}` }, clay(r.ok ? 'gifts' : 'siren'), el('span', {}, r.line));
+    const box = el('div', { className: `verdict bar ${r.ok ? 'yellow' : 'red stop'}` }, clay(r.ok ? propFor(current.item) : 'siren'), el('span', {}, r.line));
     $('#verdict').replaceChildren(box); await mould($('#verdict')); say(r.line, r.voice); scrolled = false; look(box, 'end');
     if (r.siren) { fx('siren'); $('#siren').hidden = false; clearTimeout(sirenOff); sirenOff = setTimeout(() => { $('#siren').hidden = true; }, 3200); } else { $('#siren').hidden = true; fx(r.ok ? 'tada' : 'honk'); }
   } catch (e) { oops(e); }

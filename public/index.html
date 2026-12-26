@@ -84,6 +84,8 @@
   <div class="row again"><button class="works red big" id="another">Return another sample</button><button class="works green big" id="own-again">Use my own receipt</button></div>
 </section>
 
+<div class="fakes" id="fakes" aria-hidden="true"></div>
+
 <section class="slab green board" aria-labelledby="board-title">
   <h2 id="board-title">Flo is counting the days</h2>
   <ul id="board"></ul>
@@ -93,7 +95,7 @@
 
 <section class="mall" aria-labelledby="mall-title">
   <h2 id="mall-title">The rest of the strip mall</h2>
-  <p class="pitch">Everything here is made of clay. None of it can be returned.</p>
+  <p class="pitch">All 150 of these are clay. Tap one to return it. Flo has a joke for every single one, and she's not sorry.</p>
   <div id="shelves"></div>
 </section>
 
@@ -110,6 +112,8 @@
   <p id="says" aria-live="polite">Next! Show me what they gave you.</p>
   <button class="works yellow" id="mute" aria-pressed="false">Mute</button>
 </aside>
+<div id="slip" role="status"></div>
+<div id="stage" aria-hidden="true"></div>
 <div id="siren" hidden><i class="clay" data-art="siren"></i></div>
 </body>
 </html>

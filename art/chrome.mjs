@@ -4,7 +4,7 @@ import { mkdtemp, rm } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 
-const BIN = process.env.CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
+export const BIN = process.env.CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 
 export async function chrome() {
   const dir = await mkdtemp(path.join(os.tmpdir(), 'flo-'));
@@ -28,11 +28,12 @@ export async function chrome() {
     const { targetId } = await send('Target.createTarget', { url: 'about:blank' });
     const { sessionId } = await send('Target.attachToTarget', { targetId, flatten: true });
     const s = (m, p) => send(m, p, sessionId);
-    const log = [];
+    const log = []; const requests = [];
     listeners.push((d) => {
       if (d.sessionId !== sessionId) return;
       if (d.method === 'Runtime.exceptionThrown') log.push(d.params.exceptionDetails.exception?.description || d.params.exceptionDetails.text);
       if (d.method === 'Runtime.consoleAPICalled' && d.params.type === 'error') log.push(d.params.args.map((a) => a.value || a.description).join(' '));
+      if (d.method === 'Network.requestWillBeSent') requests.push(d.params.request.url);
       if (d.method === 'Network.loadingFinished') bytes.total += d.params.encodedDataLength;
     });
     const bytes = { total: 0 };
@@ -46,7 +47,7 @@ export async function chrome() {
       return r.result.value;
     };
     return {
-      s, log, bytes, evaluate,
+      s, log, requests, bytes, evaluate,
       async go(url) {
         const loaded = new Promise((r) => listeners.push((d) => { if (d.sessionId === sessionId && d.method === 'Page.loadEventFired') r(); }));
         await s('Page.navigate', { url }); await loaded;
@@ -70,5 +71,11 @@ export async function chrome() {
       },
     };
   }
-  return { page, async close() { ws.close(); const gone = new Promise((r) => proc.on('exit', r)); proc.kill(); await gone; await rm(dir, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 }); } };
+  const gone = new Promise((r) => { proc.on('exit', r); });
+  ws.onclose = () => { waiting.forEach((w) => w.no(new Error('Chrome went away'))); waiting.clear(); };
+  return { page, async close() {
+    ws.close(); proc.kill(); // on a tired Mac it sometimes leaves without saying so
+    const left = await Promise.race([gone.then(() => true), new Promise((r) => { setTimeout(r, 4000); })]); if (!left) proc.kill('SIGKILL');
+    await rm(dir, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 }).catch(() => {});
+  } };
 }
