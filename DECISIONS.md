@@ -19,3 +19,4 @@ Calls I made while building, and why. Newest stage last.
 - **Stage 1 art is a stand-in too.** It is hand-drawn SVG with a clay lighting effect, exported by the Chrome already on this Mac. No Blender and no 3D here. The 150 Blender models replace it in stage 3, under the same file names where they match.
 - **Three tunes and nine effects for now.** The other five tunes, 20+ effects and all 24 fake buttons are stage 4.
 - **Fonts:** Gluten and Comic Neue, both under the SIL Open Font License, served from the app.
+- **Review 1 (GPT-6.3 Astra, design and use only): "gloriously tacky", five findings, all taken.** The purchase date on the receipt updates when you add it. Reminders name the giver. Flo's neck got shorter and the counter lower, so the sweater shows. The date, the stamp and the joke share one phone screen. Her caption clears her beak. The music also ducks under the rimshot, because the reviewer couldn't pick it out.

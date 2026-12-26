@@ -71,7 +71,10 @@ const FX = {
   tada: (t) => [523, 659, 784, 1046].forEach((f, i) => tone('square', f * (1 + (i % 2) * 0.012), t + i * 0.09, 0.5, 0.09, out, { filter: ['lowpass', 2200, 1] })),
   trombone: (t) => [233, 220, 208, 185].forEach((f, i) => tone('sawtooth', f, t + i * 0.32, i === 3 ? 1 : 0.3, 0.2, out, { slide: i === 3 ? 160 : 0, filter: ['lowpass', 900, 3] })),
 };
-export function fx(name, delay = 0) { if (!ready()) return; if (delay) later(() => fx(name), delay); else FX[name](ctx.currentTime + 0.01); }
+// The band gets out of the way of a punchline.
+const LOUD = { rimshot: 1.6, groan: 1.8, siren: 3 };
+function duck(len) { const t = ctx.currentTime; band.gain.cancelScheduledValues(t); band.gain.setTargetAtTime(0.03, t, 0.04); band.gain.setTargetAtTime(0.22, t + len, 0.3); }
+export function fx(name, delay = 0) { if (!ready()) return; if (delay) later(() => fx(name), delay); else { if (LOUD[name]) duck(LOUD[name]); FX[name](ctx.currentTime + 0.01); } }
 
 // The band. Notes are [semitones from C5, beats]. All three tunes are older than the parking lot.
 const JINGLE = [[4, 1], [4, 1], [4, 2], [4, 1], [4, 1], [4, 2], [4, 1], [7, 1], [0, 1.5], [2, .5], [4, 4], [5, 1], [5, 1], [5, 1.5], [5, .5], [5, 1], [4, 1], [4, 1], [4, .5], [4, .5], [4, 1], [2, 1], [2, 1], [4, 1], [2, 2], [7, 2]];
@@ -115,6 +118,6 @@ export async function speak(url) {
     const sound = await ctx.decodeAudioData(await (await fetch(url)).arrayBuffer());
     if (!ready() || job !== voiceJob) return;
     const s = track(ctx.createBufferSource()); s.buffer = sound; const g = ctx.createGain(); g.gain.value = 0.75; s.connect(g); g.connect(out); s.start();
-    band.gain.setTargetAtTime(0.07, ctx.currentTime, 0.05); band.gain.setTargetAtTime(0.22, ctx.currentTime + sound.duration, 0.3);
+    duck(sound.duration);
   } catch { /* the words are on screen anyway */ }
 }

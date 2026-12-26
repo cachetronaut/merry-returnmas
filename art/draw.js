@@ -23,7 +23,7 @@ function reindeer(p) { // the face on the front of Flo's sweater, 0,0 is the mid
 }
 
 const SPRITES = {
-  flo: { w: 620, h: 820, draw(p) {
+  flo: { w: 620, h: 740, draw(p) {
     const t = wob(p, 1.6);
     const sweater =
       P('M168 520 C120 540 70 600 62 690 C58 730 96 752 126 734 C156 700 168 660 196 640 Z', GREEN, 16)
@@ -36,8 +36,8 @@ const SPRITES = {
       + knitRow(66, 122, 722, SNOW, 9, 14, 3) + knitRow(502, 558, 722, SNOW, 9, 14, 3);
     const wings = P('M60 724 C38 752 40 790 66 796 C74 770 82 772 86 800 C100 776 104 776 112 798 C130 780 136 756 122 730 Z', PINK, 9)
       + P('M500 730 C484 756 494 782 510 798 C516 776 522 776 536 800 C540 774 548 772 556 796 C584 788 584 752 562 724 Z', PINK, 9);
-    const neck = T(`M318 500 C300 452 214 452 214 384 C214 316 372 344 380 268 C384 236 366 220 344 214`, 70, PINK, 20)
-      + balls(ring(9, (i, k) => [[236 + k * 158, 498 + Math.sin(k * Math.PI) * 20]]), 20, RED, 6);
+    const neck = T(`M318 428 C300 392 206 402 206 346 C206 290 372 320 380 264 C384 236 366 220 344 214`, 70, PINK, 20)
+      + balls(ring(9, (i, k) => [[236 + k * 158, 418 + Math.sin(k * Math.PI) * 20]]), 20, RED, 6);
     const head = at(322, 190, at(0, 0,
       O(-4, 0, 96, 78, PINK, 22, -6)
       + O(-66, 34, 22, 16, '#ff9cc9', 6)
@@ -51,7 +51,7 @@ const SPRITES = {
       + eye(-30, -20, 47, 0.24 + wob(p, 0.03), 0.22, 0.4) + eye(52, -34, 32, -0.3, 0.3 + wob(p, 0.04), 0.46)
       + at(6, -84, santaHat(p), { r: -7, s: 0.98 })
       + T(`M-88 ${-84 + wob(p, 2)} C-58 -84 -26 -68 -2 -42`, 19, '#7a0f3f', 6) + T(`M96 ${-96 + wob(p, 2)} C76 -88 48 -76 28 -52`, 17, '#7a0f3f', 6), { r: t }));
-    return at(0, 24, neck + sweater + wings + head);
+    return at(0, 24, neck + at(0, -80, sweater + wings) + head);
   } },
 
   santa: { w: 520, h: 760, draw(p) {

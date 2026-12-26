@@ -46,9 +46,9 @@ function showDesk(d) {
     const number = el('div', { className: 'n' }, n, q.status === 'known' ? el('small', {}, q.daysLeft === 1 ? 'day left' : 'days left') : null);
     if (n.length > 2) number.style.fontSize = '25px';
     const when = q.status === 'known' ? `by ${niceDate(q.date)}` : q.status === 'passed' ? `was due ${niceDate(q.date)}` : q.status === 'final' ? 'all sales final' : "Flo doesn't know the date";
-    const done = el('button', { className: 'works red', textContent: "It's gone" }); done.setAttribute('aria-label', `The ${item} is gone, stop nagging`);
+    const done = el('button', { className: 'works red', textContent: "It's gone" }); done.setAttribute('aria-label', `The ${item}${giver ? ` from ${giver}` : ''} is gone, stop nagging`);
     done.onclick = async () => { try { const r = await ask('fix', { id, done: true }); fx('tada'); say(r.line, r.voice); showDesk(r.desk); } catch (e) { oops(e); } };
-    return el('li', {}, number, el('div', {}, el('b', {}, cap(item)), el('br'), [store, when].filter(Boolean).join(', ')), done);
+    return el('li', {}, number, el('div', {}, el('b', {}, cap(item)), giver ? ` from ${giver}` : '', el('br'), [store, when].filter(Boolean).join(', ')), done);
   }));
   if (!d.board.length) $('#board').append(el('li', {}, el('div', { className: 'n' }, '0'), el('div', {}, 'Nothing to nag about. Show Flo a gift.')));
   $('#people').replaceChildren(...d.people.map(({ name }) => { const b = el('button', { className: 'works yellow', type: 'button', textContent: name }); b.onclick = () => regift(name); return b; }));
@@ -59,7 +59,7 @@ function showDesk(d) {
 let scrolled = false; ['wheel', 'touchmove', 'keydown'].forEach((t) => addEventListener(t, () => { scrolled = true; }, { passive: true }));
 const look = (e, block = 'center') => { if (!scrolled) e.scrollIntoView({ block, behavior: calm ? 'auto' : 'smooth' }); };
 const pause = (ms) => new Promise((r) => setTimeout(r, calm ? Math.min(ms, 350) : ms));
-function print(node) { node.classList.add('print'); $('#receipt').append(node); fx('printer'); look(node); return node; }
+function print(node, block) { node.classList.add('print'); $('#receipt').append(node); fx('printer'); look(node, block); return node; }
 
 function dueBlock(q, id) {
   const box = el('div', { className: `due ${q.status}` });
@@ -80,7 +80,7 @@ function dueBlock(q, id) {
     const input = el('input', { type: 'date', max: new Date().toISOString().slice(0, 10), required: true, id: 'bought' });
     const label = el('label', { htmlFor: 'bought', textContent: 'Know when it was bought?' });
     const f = el('form', { className: 'ask' }, label, input, el('button', { className: 'works red', textContent: 'Count it' }));
-    f.onsubmit = async (ev) => { ev.preventDefault(); try { const r = await ask('fix', { id, purchaseDate: input.value }); const fresh = dueBlock(r.deadline, id); fresh.classList.add('print'); box.replaceWith(fresh); fx('printer'); say(r.line, r.voice); showDesk(r.desk); } catch (e) { oops(e); } };
+    f.onsubmit = async (ev) => { ev.preventDefault(); try { const r = await ask('fix', { id, purchaseDate: input.value }); $('#row-bought').textContent = niceDate(input.value); const fresh = dueBlock(r.deadline, id); fresh.classList.add('print'); box.replaceWith(fresh); fx('printer'); say(r.line, r.voice); showDesk(r.desk); } catch (e) { oops(e); } };
     box.append(f);
   }
   return box;
@@ -93,7 +93,7 @@ const steps = {
     prop.dataset.art = flamingo ? 'sweater' : 'gifts'; prop.style.backgroundImage = ''; prop.hidden = false; prop.classList.remove('drop'); void prop.offsetWidth; prop.classList.add('drop'); await mould($('.scene')); prop.style.backgroundImage = `url(/art/${prop.dataset.art}.webp)`;
     $('#receipt').replaceChildren(); $('#counter').hidden = false; $('#note').hidden = $('#regift').hidden = $('.again').hidden = true; $('#verdict').replaceChildren(); $('#house-form').hidden = true;
     const rows = [['Item', cap(d.item)], ['Problem', d.reason && cap(d.reason)], ['From', d.giver], ['Store', d.store], ['Paid', d.price && `$${d.price.toFixed(2)}`], ['Bought', d.purchaseDate && niceDate(d.purchaseDate)]];
-    print(el('div', {}, el('h2', {}, 'Merry Returnmas'), el('p', { className: 'where' }, 'North Pole, Florida'), el('dl', {}, ...rows.flatMap(([k, v]) => [el('dt', {}, k), el('dd', {}, v || "didn't say")]))));
+    print(el('div', {}, el('h2', {}, 'Merry Returnmas'), el('p', { className: 'where' }, 'North Pole, Florida'), el('dl', {}, ...rows.flatMap(([k, v]) => [el('dt', {}, k), el('dd', { id: `row-${k.toLowerCase()}` }, v || "didn't say")]))));
     say(d.line, d.voice); await pause(1900);
   },
   async deadline(d) { current.deadline = d.deadline; print(dueBlock(d.deadline)); say(d.line, d.voice); await pause(3000); },
@@ -113,7 +113,7 @@ const steps = {
     const groan = el('button', { className: 'works red', textContent: 'Groan' });
     const score = el('small', {}, j ? `Flo picked the worst of ${j.considered}. Groan and she'll learn.` : '');
     groan.onclick = async () => { fx('groan'); try { const r = await ask('groan', { joke: j.id }); score.textContent = `${r.groans} ${r.groans === 1 ? 'groan' : 'groans'}. ${r.line}`; } catch (e) { oops(e); } };
-    print(el('div', { className: 'joke' }, el('blockquote', {}, d.line), score, j ? groan : null));
+    print(el('div', { className: 'joke' }, el('blockquote', {}, d.line), score, j ? groan : null), 'end'); // the punchline at the bottom, so the date and stamp stay in view
     say(d.line, d.voice);
     const wait = Math.min(5200, 700 + d.line.length * 52);
     fx('rimshot', wait); fx('groan', wait + 1150); await pause(isMuted() ? 1200 : wait + 1500);
@@ -182,7 +182,7 @@ async function regift(to) {
   try {
     const r = await ask('regift', { giftId: current.id, to });
     const box = el('div', { className: `verdict bar ${r.ok ? 'yellow' : 'red stop'}` }, clay(r.ok ? 'gifts' : 'siren'), el('span', {}, r.line));
-    $('#verdict').replaceChildren(box); await mould($('#verdict')); say(r.line, r.voice); scrolled = false; look(box);
+    $('#verdict').replaceChildren(box); await mould($('#verdict')); say(r.line, r.voice); scrolled = false; look(box, 'end');
     if (r.siren) { fx('siren'); $('#siren').hidden = false; clearTimeout(sirenOff); sirenOff = setTimeout(() => { $('#siren').hidden = true; }, 3200); } else { $('#siren').hidden = true; fx(r.ok ? 'tada' : 'honk'); }
   } catch (e) { oops(e); }
 }

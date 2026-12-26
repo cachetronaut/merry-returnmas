@@ -3,7 +3,7 @@
 :root { --ink: #35062a; --hot: #ff2f92; --red: #c8102e; --green: #0b6b34; --lump: Gluten, 'Comic Sans MS', 'Chalkboard SE', cursive; --hand: 'Comic Neue', 'Comic Sans MS', 'Chalkboard SE', sans-serif; }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
-html { overflow-x: clip; scroll-padding: 20px 0 130px; }
+html { overflow-x: clip; scroll-padding: 20px 0 112px; }
 body { margin: 0; color: var(--ink); background: #e3167f url(/art/wall.webp) 0 0/420px; font: 700 17px/1.4 var(--hand); overflow-x: clip; padding-bottom: 124px; }
 h1, h2, p { margin: 0; }
 h2 { font: 700 27px/1.1 var(--lump); }
@@ -52,13 +52,13 @@ h1 { position: relative; z-index: 3; }
 .palm { width: 46cqw; bottom: 26px; }
 .palm.a { left: -19cqw; } .palm.b { right: -18cqw; scale: -1 1; } .palm.c, .palm.d, .bird.c, .bird.d { display: none; }
 .bird { width: 22cqw; bottom: 110px; } .bird.a { left: 14cqw; } .bird.b { right: 13cqw; scale: -1 1; width: 19cqw; }
-.flo { height: calc(100cqh - 46px); left: 50%; translate: -52% 0; bottom: 52px; }
-.scene .desk { width: 108cqw; left: -4cqw; bottom: -28px; }
-.ding { width: 13cqw; right: 23cqw; bottom: 102px; }
-.item { width: 29cqw; left: 17cqw; bottom: 92px; }
+.flo { height: calc(100cqh - 48px); left: 50%; translate: -52% 0; bottom: 72px; }
+.scene .desk { width: 108cqw; left: -4cqw; bottom: calc(88px - 38.7cqw); }
+.ding { width: 13cqw; right: 22cqw; bottom: 73px; }
+.item { width: 27cqw; left: 14cqw; bottom: 66px; }
 .item.drop { animation: twitch .375s step-end infinite, drop .5s cubic-bezier(.3, 1.6, .6, 1); }
 @keyframes drop { from { translate: 0 -260px; rotate: -30deg } }
-.sign { width: 47cqw; left: 26.5cqw; bottom: 18px; }
+.sign { width: 37cqw; left: 31cqw; bottom: 22px; }
 .snowman { width: 32cqw; left: -3cqw; bottom: 4px; } .santa { width: 33cqw; right: -4cqw; bottom: 2px; }
 .gifts { width: 34cqw; left: 21cqw; bottom: -20px; display: none; }
 .snow { width: max(100vw, 700px); left: calc(50% - max(50vw, 350px)); bottom: -58px; }
@@ -82,18 +82,18 @@ textarea, input:not([type=file]) { width: 100%; padding: 10px 12px; font: 700 17
 .receipt h2 { text-align: center; font-size: 30px; color: var(--red); }
 .receipt .where { text-align: center; border-bottom: 3px dashed; padding-bottom: 9px; margin-bottom: 9px; }
 .receipt dl { display: grid; grid-template-columns: auto 1fr; gap: 2px 14px; margin: 0; } .receipt dt { opacity: .78; } .receipt dd { margin: 0; text-align: right; font-weight: 700; }
-.due { margin-top: 12px; padding-top: 12px; border-top: 3px dashed; text-align: center; }
+.due { margin-top: 9px; padding-top: 8px; line-height: 1.25; border-top: 3px dashed; text-align: center; }
 .due b span { white-space: nowrap; } .due b { display: block; font: 700 32px/1.05 var(--lump); color: var(--green); margin: 5px 0 6px; }
 .due.unknown b, .due.passed b, .due.final b { color: var(--red); }
-.due q, .due small { display: block; font-size: 15px; line-height: 1.3; margin-top: 5px; overflow-wrap: anywhere; }
+.due q, .due small { display: block; font-size: 14px; line-height: 1.22; margin-top: 3px; overflow-wrap: anywhere; }
 .due form { margin-top: 10px; } .due .ask input { max-width: 200px; }
-.stamp { display: table; margin: 16px auto 4px; padding: 6px 16px 4px; font: 700 25px/1.1 var(--lump); color: var(--green); border: 6px solid; border-radius: 14px 9px 16px 8px; rotate: -4deg; text-align: center; }
+.stamp { display: table; margin: 12px auto 2px; padding: 6px 16px 4px; font: 700 25px/1.1 var(--lump); color: var(--green); border: 6px solid; border-radius: 14px 9px 16px 8px; rotate: -4deg; text-align: center; }
 .stamp.no { color: var(--red); } .stamp small { display: block; font: 700 13px/1.25 var(--hand); }
 .stamp.print { animation: thump .28s cubic-bezier(.2, 1.7, .5, 1) both; } @keyframes thump { from { scale: 2.6; opacity: 0 } }
-.memory { text-align: center; margin-top: 10px; }
-.joke { margin-top: 14px; padding-top: 15px; border-top: 3px dashed; text-align: center; }
+.memory { text-align: center; margin-top: 8px; font-size: 14px; line-height: 1.2; }
+.joke { margin-top: 9px; padding-top: 10px; border-top: 3px dashed; text-align: center; }
 .joke blockquote { margin: 0; font: 700 29px/1.15 var(--lump); color: #b3006a; text-wrap: balance; }
-.joke small { display: block; margin: 8px 0 14px; font: 700 14px/1.3 var(--hand); }
+.joke small { display: block; margin: 5px 0 12px; font: 700 14px/1.25 var(--hand); }
 
 .note, .regift { margin-top: 32px; }
 .letter { margin: 18px 4px 14px; white-space: pre-wrap; font-size: 18px; }
@@ -116,9 +116,9 @@ footer { text-align: center; } footer p { margin-bottom: 10px; }
 .visits b { display: inline-block; padding: 1px 9px; margin-left: 4px; background: #17060f; color: #3dff74; font: 700 22px/1.3 'Courier New', monospace; letter-spacing: 4px; border-radius: 6px; }
 
 .says { position: fixed; border-style: solid; border-color: transparent; z-index: 20; left: 50%; bottom: max(6px, env(safe-area-inset-bottom)); translate: -50% 0; width: min(100% - 16px, 660px); display: grid; grid-template-columns: 54px 1fr auto; gap: 8px; align-items: center; min-height: 84px; border-width: 8px 14px; filter: drop-shadow(0 6px 9px #3a0530bb); }
-.says p { font-size: 15.5px; line-height: 1.18; max-height: 6.2em; overflow: auto; }
+.says p { padding-left: 9px; font-size: 15.5px; line-height: 1.18; max-height: 6.2em; overflow: auto; }
 .says .face { width: 78px; height: 74px; margin: 0 -10px; background-size: 134px auto; animation: chat .5s step-end infinite; background-position: -26px -3px; }
-@keyframes chat { 0% { background-position: -26px -3px } 50%, 100% { background-position: -26px -180.2px } }
+@keyframes chat { 0% { background-position: -26px -3px } 50%, 100% { background-position: -26px -163px } }
 .says .works { margin: 9px 2px 0 0; }
 #siren { position: fixed; inset: 0; z-index: 15; pointer-events: none; background: radial-gradient(#ff002000 30%, #ff0020aa); animation: pulse 1.4s ease-in-out infinite; }
 #siren .clay { position: absolute; width: 190px; left: calc(50% - 95px); top: 8px; }
@@ -131,10 +131,10 @@ footer { text-align: center; } footer p { margin-bottom: 10px; }
   .palm { width: 262px; bottom: 34px; } .palm.a { left: -6cqw; } .palm.b { right: -6cqw; } .palm.c, .palm.d, .bird.c, .bird.d { display: block; }
   .palm.c { left: 14cqw; width: 176px; bottom: 74px; } .palm.d { right: 14cqw; width: 176px; bottom: 74px; scale: -1 1; }
   .bird { width: 118px; bottom: 130px; } .bird.a { left: 28cqw; } .bird.b { right: 28cqw; width: 108px; } .bird.c { left: 6cqw; bottom: 170px; } .bird.d { right: 5cqw; bottom: 190px; scale: -1 1; }
-  .flo { height: calc(100cqh - 24px); bottom: 64px; }
-  .scene .desk { width: 720px; left: calc(50% - 360px); bottom: -112px; }
-  .ding { width: 84px; right: 29cqw; bottom: 108px; } .item { width: 170px; left: calc(50% - 300px); bottom: 96px; }
-  .sign { width: 236px; left: calc(50% - 118px); bottom: 8px; }
+  .flo { height: calc(100cqh - 100px); bottom: 122px; }
+  .scene .desk { width: 720px; left: calc(50% - 360px); bottom: -114px; }
+  .ding { width: 84px; right: 29cqw; bottom: 106px; } .item { width: 170px; left: calc(50% - 300px); bottom: 98px; }
+  .sign { width: 220px; left: calc(50% - 110px); bottom: 34px; }
   .snowman { width: 216px; left: 5cqw; bottom: -6px; } .santa { width: 222px; right: 4cqw; bottom: -12px; }
   .gifts:not(.item) { display: block; width: 190px; left: 24cqw; bottom: -20px; } .snow { bottom: calc(-6vw - 34px); }
   .hem { height: 58px; background-size: auto 58px; }
