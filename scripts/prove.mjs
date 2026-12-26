@@ -118,10 +118,13 @@ try {
 
   head('The clay');
   const cast = Object.entries(await (await fetch(`${base}/art/manifest.json`)).json()).filter(([, m]) => m.kind !== 'page');
-  const strips = await Promise.all(cast.map(async ([name, m]) => {
+  const strips = []; // ten at a time, like a browser with manners
+  const lines = Array.from({ length: 10 }, async (_, k) => { for (let i = k; i < cast.length; i += 10) {
+    const [name, m] = cast[i];
     const f = Buffer.from(await (await fetch(`${base}/art/${name}.webp`)).arrayBuffer()); // a strip is three poses tall
-    return f.toString('latin1', 8, 12) === 'WEBP' && f.readUIntLE(24, 3) + 1 === m.w && f.readUIntLE(27, 3) + 1 === m.h * 3 ? f.toString('base64') : name;
-  }));
+    strips.push(f.toString('latin1', 8, 12) === 'WEBP' && f.readUIntLE(24, 3) + 1 === m.w && f.readUIntLE(27, 3) + 1 === m.h * 3 ? f.toString('base64') : name);
+  } });
+  await Promise.all(lines);
   const whole = strips.filter((s) => s.length > 999);
   show(new Set(whole).size === 150 && cast.length === 150, 'clay models served, all different, three poses each', `${new Set(whole).size} of 150`);
   const shelf = {}; cast.forEach(([, m]) => { shelf[m.kind] = (shelf[m.kind] || 0) + 1; });
