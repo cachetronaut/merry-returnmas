@@ -76,6 +76,7 @@ export async function chrome() {
   return { page, async close() {
     ws.close(); proc.kill(); // on a tired Mac it sometimes leaves without saying so
     const left = await Promise.race([gone.then(() => true), new Promise((r) => { setTimeout(r, 4000); })]); if (!left) proc.kill('SIGKILL');
+    proc.stderr.destroy(); proc.unref(); // a helper that outlives Chrome can hold this open and keep the script waiting
     await rm(dir, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 }).catch(() => {});
   } };
 }
