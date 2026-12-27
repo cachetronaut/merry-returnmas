@@ -66,12 +66,12 @@ function say(line, voice) { $('#says').textContent = line; if (voice) speak(voic
 const oops = (e) => { say(e instanceof TypeError ? "I can't reach the desk. Check your connection and try again." : e.message); fx('honk'); };
 
 // Which services are real right now. The server says; this never guesses.
-const JOBS = { box: ['Box', 'files the receipts', 'a practice folder does'], model: ['The model', 'reads photos and writes jokes and notes', "rules and Flo's own joke book do, and she can't read photos"], pinecone: ['Pinecone', 'remembers who gave what', 'a small practice memory does'], deepgram: ['Deepgram', "is Flo's voice", 'a squawk is'] };
+const JOBS = { box: ['Box', 'files the receipts', 'A practice folder fills in.'], model: ['The model', 'reads photos and writes jokes and notes', "Rules and Flo's own joke book fill in, and she can't read photos."], pinecone: ['Pinecone', 'remembers who gave what', 'A small practice memory fills in.'], deepgram: ['Deepgram', "is Flo's voice", 'A squawk fills in.'] };
 function showServices(now) {
   $('#mode-note').replaceChildren(...Object.entries(JOBS).map(([k, [name, does, instead]]) => {
     const s = now[k]; const real = !['standin', 'waiting'].includes(s);
-    const words = s === 'live' ? `${name} ${does}.` : s === 'down' ? `${name} ${does}, but didn't answer last time.` : s === 'budget' ? `${name} has spent its allowance, so ${instead}.` : s === 'credit' ? `${name} is connected but has no credit, so ${instead}.`
-      : `${name} isn't connected${s === 'waiting' ? ' all the way' : ''} yet, so ${instead}.`;
+    const words = s === 'live' ? `${name} ${does}.` : s === 'down' ? `${name} ${does}, but didn't answer last time.` : s === 'budget' ? `${name} has spent its allowance. ${instead}` : s === 'credit' ? `${name} is connected but has no credit. ${instead}`
+      : `${name} isn't connected${s === 'waiting' ? ' all the way' : ''} yet. ${instead}`;
     const li = el('li', {}, el('b', {}, real ? (s === 'live' ? 'Real' : 'Trouble') : 'Practice'), ` ${words}`); li.dataset.service = k; li.dataset.state = s; return li;
   }));
   $('#box-warning').hidden = ['standin', 'waiting'].includes(now.box);
