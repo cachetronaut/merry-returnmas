@@ -33,12 +33,12 @@ sizes.then((all) => {
   const fakes = openFakes({ manifest: sizes, still: calm, say: (line) => { if (!busy) say(line); } }); // never talks over a real return
   const three = () => fakes.splice(0, 3);
   $('#fakes').append(...three());
-  $('#shelves').replaceChildren(...Object.entries(SHOPS).flatMap(([kind, shop]) => [el('section', { className: 'shop' }, el('h3', {}, shop), el('ul', {},
+  $('#shelves').replaceChildren(...Object.entries(SHOPS).flatMap(([kind, shop]) => [el('div', { className: 'fakes', ariaHidden: 'true' }, ...three()), el('section', { className: 'shop' }, el('h3', {}, shop), el('ul', {},
     ...Object.entries(all).filter(([, m]) => m.kind === kind).map(([name, { w, h, label }]) => {
       const c = clay(name); c.style.width = `${Math.min(1, w / h) * 100}%`;
       const b = el('button', { type: 'button', className: 'tile' }, el('div', {}, c), label); b.dataset.tile = name; b.onclick = () => takeBack(name, label, b);
       return el('li', { className: w / h > 3 ? 'wide' : '' }, b);
-    }))), el('div', { className: 'fakes', ariaHidden: 'true' }, ...three())]));
+    })))]));
   mould($('#fakes')); mould($('#shelves'));
 });
 
@@ -66,13 +66,13 @@ function say(line, voice) { $('#says').textContent = line; if (voice) speak(voic
 const oops = (e) => { say(e instanceof TypeError ? "I can't reach the desk. Check your connection and try again." : e.message); fx('honk'); };
 
 // Which services are real right now. The server says; this never guesses.
-const JOBS = { box: ['Box', 'files the receipts', 'A practice folder fills in.'], model: ['An AI model, through OpenRouter,', 'writes notes and tries out jokes for the sample gifts', 'Flo writes the notes and tells her own jokes.'], pinecone: ['Pinecone', 'remembers who gave what', 'A small practice memory fills in.'], deepgram: ['Deepgram', "is Flo's voice", 'A squawk fills in.'] };
+const JOBS = { box: ['Box', 'files the receipts', "Receipts go in Flo's shoebox, which is a folder on this desk's own computer."], model: ['An AI model, through OpenRouter,', 'writes notes and tries out jokes for the sample gifts', 'Flo writes the notes and tells her own jokes.'], pinecone: ['Pinecone', 'remembers who gave what', 'A small practice memory fills in.'], deepgram: ['Deepgram', "is Flo's voice", 'A squawk fills in.'] };
 function showServices(now) {
   $('#mode-note').replaceChildren(...Object.entries(JOBS).map(([k, [name, does, instead]]) => {
     const s = now[k]; const real = !['standin', 'waiting'].includes(s);
     const words = s === 'live' ? `${name} ${does}.${k === 'model' && desk?.keepsPrivate ? ' Your own gifts never go to it.' : ''}` : s === 'untried' ? `${name} is connected. Flo hasn't needed it since she woke up.` : s === 'busy' ? `${name} was too busy last time. ${instead}` : s === 'down' ? `${name} ${does}, but didn't answer last time.` : s === 'budget' ? `${name} has spent its allowance. ${instead}` : s === 'credit' ? `${name} is connected but has no credit. ${instead}`
       : `${name} isn't connected${s === 'waiting' ? ' all the way' : ''} yet. ${instead}`;
-    const li = el('li', {}, el('b', {}, real ? ({ live: 'Real', untried: 'Untried' }[s] || 'Trouble') : 'Practice'), ` ${words}`); li.dataset.service = k; li.dataset.state = s; return li;
+    const li = el('li', {}, el('b', {}, real ? ({ live: 'Real', untried: 'Untried' }[s] || 'Trouble') : k === 'box' ? 'Shoebox' : 'Practice'), ` ${words}`); li.dataset.service = k; li.dataset.state = s; return li;
   }));
   $('#box-warning').hidden = $('#box-stays').hidden = ['standin', 'waiting'].includes(now.box);
 }
@@ -141,8 +141,10 @@ const steps = {
   },
   async deadline(d) { current.deadline = d.deadline; print(dueBlock(d.deadline)); say(d.line, d.voice); await pause(3000); },
   async filed(d) {
-    const s = d.box.ok ? el('div', { className: 'stamp' }, d.box.by === 'live' ? 'Filed in Box' : 'Filed in practice Box', el('small', {}, d.box.by === 'live' ? 'confirmed by Box' : 'not the real one yet'), el('small', {}, `file ${d.box.receipt.id}`))
+    const live = d.box.by === 'live';
+    const s = d.box.ok ? el('div', { className: 'stamp' }, live ? 'Filed in Box' : 'Filed in the shoebox', el('small', {}, live ? 'confirmed by Box' : 'I looked. It went in.'), el('small', {}, `file ${d.box.receipt.id}`))
       : el('div', { className: 'stamp no' }, 'Not filed', el('small', {}, "Box didn't confirm"));
+    if (d.box.ok && !live) { const b = clay('shoebox'); b.classList.add('shoebox'); $('#receipt').append(b); await mould($('#receipt')); b.style.backgroundImage = 'url(/art/shoebox.webp)'; look(b); fx('thump'); await pause(450); }
     s.classList.add('print'); $('#receipt').append(s); fx('thump'); look(s); say(d.line); await pause(1500);
   },
   async remembered(d) {
@@ -150,7 +152,7 @@ const steps = {
     if (d.askHousehold) { $('#house-form').hidden = false; $('#house-who').textContent = d.giver; }
     say(d.line); await pause(1300);
   },
-  async note(d) { if (d.note) { $('#letter').textContent = d.note.text; current.hasNote = true; } say(d.line); await pause(1200); },
+  async note(d) { if (d.note) { showNote(d.note); current.hasNote = true; } say(d.line); await pause(1200); },
   async joke(d) {
     const j = d.joke;
     const groan = el('button', { className: 'works red', textContent: 'Groan' });
@@ -212,8 +214,10 @@ $('#own').onsubmit = async (e) => {
 };
 
 // ---- the note
+const PENS = { live: 'An AI model wrote this just now, through OpenRouter. Flo checked it.', fallback: 'The AI model was busy, so Flo wrote this one.', rules: 'Flo wrote this. No AI model saw your gift.' };
+function showNote(n) { $('#letter').textContent = n.text; $('#pen').textContent = PENS[n.by] || 'Flo wrote this one.'; }
 function markTone() { document.querySelectorAll('[data-tone]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.tone === tone))); }
-$('#tones').onclick = async (e) => { const t = e.target.dataset.tone; if (!t || !current?.id) return; try { const r = await ask('note', { id: current.id, tone: t }); tone = t; markTone(); $('#letter').textContent = r.note.text; fx('printer'); say(t === 'extra' ? 'I got emotional. Read it.' : t === 'short' ? 'Short. Like my legs. My knees, anyway.' : 'Warm it is.'); } catch (err) { oops(err); } };
+$('#tones').onclick = async (e) => { const t = e.target.dataset.tone; if (!t || !current?.id) return; try { const r = await ask('note', { id: current.id, tone: t }); tone = t; markTone(); showNote(r.note); fx('printer'); say(t === 'extra' ? 'I got emotional. Read it.' : t === 'short' ? 'Short. Like my legs. My knees, anyway.' : 'Warm it is.'); } catch (err) { oops(err); } };
 async function copy(text, yes) { try { await navigator.clipboard.writeText(text); fx('ding'); say(yes); } catch { say("Your browser won't let me copy. Press and hold the text instead."); } }
 $('#copy').onclick = () => copy($('#letter').textContent, "Copied. Send it before you forget, which I won't.");
 $('#print').onclick = () => { fx('printer'); say('Printing the note. Sign it in pen, like a person.'); setTimeout(() => window.print(), 250); };
@@ -225,7 +229,7 @@ async function regift(to) {
   try {
     const r = await ask('regift', { giftId: current.id, to });
     const box = el('div', { className: `verdict bar ${r.ok ? 'yellow' : 'red stop'}` }, clay(r.ok ? propFor(current.item) : 'siren'), el('span', {}, r.line));
-    $('#verdict').replaceChildren(box); await mould($('#verdict')); say(r.line, r.voice); scrolled = false; look(box, 'end');
+    $('#verdict').replaceChildren(box); await mould($('#verdict')); say(r.siren ? 'Put it down. Slowly. Hands where Linda can see them.' : r.line, r.voice); scrolled = false; look(box, 'end');
     if (r.siren) { fx('siren'); $('#siren').hidden = false; clearTimeout(sirenOff); sirenOff = setTimeout(() => { $('#siren').hidden = true; }, 3200); } else { $('#siren').hidden = true; fx(r.ok ? 'tada' : 'honk'); }
   } catch (e) { oops(e); }
 }
@@ -235,8 +239,18 @@ $('#house-form').onsubmit = async (e) => { e.preventDefault(); if (!$('#with').v
 // ---- the rest
 $('#cal-copy').onclick = () => copy(new URL(desk.calendar, location.href).href, 'Copied. Paste it into your calendar app as a subscription.');
 $('#reset').onclick = async () => { try { await ask('reset', {}); location.reload(); } catch (e) { oops(e); } };
-function showMute() { const m = isMuted(); $('#mute').textContent = m ? 'Unmute' : 'Mute'; $('#mute').setAttribute('aria-pressed', String(m)); }
-$('#mute').onclick = () => { const m = !isMuted(); if (!m) wake(); setMuted(m); showMute(); };
+// Mute puts a sock in it. Hers, for a change: it stays in her beak until you unmute.
+let hushOff;
+function hush(m) {
+  clearTimeout(hushOff); $('#hush').replaceChildren(); document.body.classList.remove('hushed');
+  if (!busy) say(m ? 'Mmmf. Mmmf mmf.' : "Don't do that again. That was Santa's sock.");
+  if (!m) return;
+  const big = el('div', { className: 'gag' }, clay('flo'), clay('sock'), el('p', {}, 'Mmmf.'));
+  $('#hush').append(big); mould($('#hush')); document.body.classList.add('hushed');
+  hushOff = setTimeout(() => { $('#hush').replaceChildren(); document.body.classList.remove('hushed'); }, 3600);
+}
+function showMute() { const m = isMuted(); $('#sock').hidden = !m; $('#mute').textContent = m ? 'Unmute' : 'Mute'; $('#mute').setAttribute('aria-pressed', String(m)); }
+$('#mute').onclick = () => { const m = !isMuted(); if (!m) wake(); setMuted(m); showMute(); hush(m); };
 showMute();
 addEventListener('pointerdown', (e) => { if (!isMuted() && !e.target.closest('#mute')) { wake(); if (desk) setUrgency(desk.nearest); } }, { once: true });
 

@@ -44,3 +44,41 @@ def _(b):
         b.add('snow', E(x, -.1 + .22 * math.sin(i * 1.7), .95, .62 + .2 * math.sin(i * 2.3), .8, y=-.1 * (i % 3)), lump=.12, v=.08)
     b.add('snow', B(0, -.6, 14.6, 1.1, 1.2), v=.09)
     b.dots('white', [(b.rnd.uniform(-7, 7), b.rnd.uniform(-.7, .35), -1.0) for i in range(40)], .07)
+
+
+@model('shoebox', 'page', 'The shoebox under the counter', px=420)
+def _(b):
+    b.add('hot', B(0, -.75, 3.9, 1.75, 1.9), smooth=4, v=.06)
+    b.add('#2a0a18', B(0, .2, 3.5, .22, 1.5), v=.05)
+    for x, z, h, r, c in ((-1.25, .75, 1.5, -13, 'white'), (-.55, .95, 1.9, 5, 'cream'), (.2, .7, 1.45, -4, 'white'), (.85, .9, 1.8, 11, 'mint'), (1.4, .6, 1.2, 21, 'cream')):
+        with b.at(x, z, .1, r + b.wob(2, int(x * 10))):
+            b.add(c, B(0, 0, .72, h, .14), v=.035, smooth=2)
+            b.add('grey', *[T([(-.2, h * .32 - i * .19, -.1), (.2 - .1 * (i % 2), h * .32 - i * .19, -.1)], .028) for i in range(4)], v=0)
+    with b.at(2.05, .1, .1, 62):
+        b.add('lime', B(0, 0, 3.0, .5, 1.7), smooth=4, v=.06)
+    for x, z in ((-1.6, -.3), (-1.45, -1.25), (1.6, -.35), (1.5, -1.2), (-.1, -1.45)):
+        b.add('#3a1a08', T(ring(6, .17, .14, x, z, 40, 290), .055), v=.035, lump=.02)
+        b.objs[-1].location.y = -.98
+    b.googly(0, -.35, .3, -1.0)
+    b.word('LEGAL', 0, -1.05, .5, ('yellow', 'white', 'lime', 'yellow', 'sky'), .09, -1.08, .95, 6)
+    b.add('gold', T([(-1.95, .12, -.95), (-.9, -.02 + b.wob(.04), -1.05), (.3, .1, -1.05), (1.9, .06, -.95)], .1), k='metal')
+
+
+@model('sock', 'page', 'The sock Flo is wearing in her mouth', px=300)
+def _(b):
+    b.add('white', T([(-.2, .1), (.55, .35 + b.wob(.04)), (1.2, .1), (1.5, -.7), (1.35, -1.5)], .62, .5), E(-.45, .05, .8, .72, .7), k='knit')
+    for x, z, r in ((.35, .32, 72), (.95, .28, 40), (1.42, -.35, 8)):
+        with b.at(x, z, 0, r):
+            b.add('red', T([(-.02, -.66, -.02), (0, -.35, -.56), (0, 0, -.68), (0, .35, -.56), (.02, .66, -.02)], .13), k='knit')
+    b.add('green', E(1.3, -1.6, .6, .5, .56), k='knit')
+    b.add('skin', E(1.45, -1.85, .24, .22, .2, y=-.42)); b.add('white', E(1.47, -1.88, .1, .11, .06, y=-.62), v=0)
+    b.add('green', T([(-.9, .75, -.2), (-1.15, .1, -.45), (-.85, -.6, -.25)], .24), k='knit')
+
+
+@model('print', 'page', 'Where somebody pressed', px=200)
+def _(b):
+    b.add('yellow', E(0, 0, 1.25, 1.6, .42), smooth=5)
+    for i in range(4):
+        q = 1 - i * .235
+        b.add('#d98300', T(ring(22, 1.0 * q, 1.3 * q, .04 * i, -.1 * i, -65 + i * 25, 245 + i * 25), .075), v=.03, lump=.02)
+        b.objs[-1].location.y = -.44 + .02 * i

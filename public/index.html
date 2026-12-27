@@ -65,6 +65,7 @@
     <h2>Your thank-you note</h2>
     <p class="soft">It never mentions the return. Flo doesn't send it. You do.</p>
     <div class="slab paper letter" id="letter"></div>
+    <p class="soft" id="pen"></p>
     <div class="row">
       <button class="works teal" id="copy">Copy the note</button>
       <button class="works teal" id="print">Print the note</button>
@@ -111,12 +112,13 @@
 </main>
 
 <aside class="says bar" aria-label="Flo">
-  <i class="clay face" data-art="flo"></i>
+  <i class="clay face" data-art="flo"></i><i class="clay" id="sock" data-art="sock" hidden></i>
   <p id="says" aria-live="polite">Next! Show me what they gave you.</p>
   <button class="works yellow" id="mute" aria-pressed="false">Mute</button>
 </aside>
 <div id="slip" role="status"></div>
 <div id="stage" aria-hidden="true"></div>
-<div id="siren" hidden><i class="clay" data-art="siren"></i></div>
+<div id="siren" hidden></div>
+<div id="hush" aria-hidden="true"></div>
 </body>
 </html>

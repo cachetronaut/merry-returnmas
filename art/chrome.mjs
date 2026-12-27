@@ -6,9 +6,10 @@ import path from 'node:path';
 
 export const BIN = process.env.CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 
-export async function chrome() {
+// `args` replaces the headless set-up, for filming on a screen that's really there.
+export async function chrome(args = ['--headless=new', '--hide-scrollbars', '--mute-audio']) {
   const dir = await mkdtemp(path.join(os.tmpdir(), 'flo-'));
-  const proc = spawn(BIN, ['--headless=new', '--remote-debugging-port=0', `--user-data-dir=${dir}`, '--no-first-run', '--hide-scrollbars', '--mute-audio', '--autoplay-policy=no-user-gesture-required', '--disable-extensions', 'about:blank'], { stdio: ['ignore', 'ignore', 'pipe'] });
+  const proc = spawn(BIN, [...args, '--remote-debugging-port=0', `--user-data-dir=${dir}`, '--no-first-run', '--autoplay-policy=no-user-gesture-required', '--disable-extensions', 'about:blank'], { stdio: ['ignore', 'ignore', 'pipe'] });
   const wsUrl = await new Promise((ok, no) => {
     let err = '';
     proc.stderr.on('data', (d) => { err += d; const m = /ws:\/\/\S+/.exec(err); if (m) ok(m[0]); });
