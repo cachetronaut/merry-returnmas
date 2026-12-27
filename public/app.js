@@ -176,10 +176,11 @@ async function bringItIn(job) {
   if (busy) return;
   busy = true; scrolled = false; wake(); fx('ding'); $('#own-oops').textContent = '';
   const buttons = ['#sample', '#another', '#own [type=submit]'].map($); buttons.forEach((b) => { b.disabled = true; });
-  say('Let me get my glasses.');
+  say('Let me get my glasses.'); const ring = pause(900); // the bell gets its moment
   try {
     const r = await fetch(`/api/returns?tz=${tz}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(job) });
     if (!r.ok) throw new Error((await r.json()).error);
+    await ring;
     const reader = r.body.getReader(); const text = new TextDecoder(); let rest = '';
     for (let end = false; !end;) {
       const { value, done } = await reader.read(); end = done;

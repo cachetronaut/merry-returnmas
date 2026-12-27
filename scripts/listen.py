@@ -38,13 +38,17 @@ t = at('Honk'); up = [10 * np.log10(power(t + .35, f, .5) / power(t - .7, f, .5)
 show(np.mean(up) > 8, 'a fake button (Honk)', f'its four horns rise {np.mean(up):.0f} dB over the band')
 # Jingle Bells on kazoo: at each note, is the tune's own pitch the strongest of the 13 around it?
 tune = [(4, 1), (4, 1), (4, 2), (4, 1), (4, 1), (4, 2), (4, 1), (7, 1), (0, 1.5), (2, .5), (4, 4), (5, 1), (5, 1), (5, 1.5), (5, .5), (5, 1), (4, 1), (4, 1), (4, .5), (4, .5), (4, 1), (2, 1), (2, 1), (4, 1), (2, 2), (7, 2)]
+# Flo talks over it and the band ducks for her, so this counts the stretch with the note on screen, when nobody's talking.
 best = 0
-for start in np.arange(at('sample gift'), at('sample gift') + 1.2, .05):
-    s, hits = start, 0
-    for n, b in tune:
+for start in np.arange(at('sample gift') + .6, at('sample gift') + 1.6, .03):
+    s, hits, beats = start, 0, 0
+    for n, b in tune * 6:
+        if not at('note') + .3 < s < at('Uncle Gary') - .3:
+            s += b * .3; beats += 1; s += 1.2 * (beats % len(tune) == 0); continue
+        beats += 1; hits += 1j
         p = [power(s + .04, 523 * .985 * 2 ** (k / 12), min(.25, b * .3), .02) + power(s + .04, 1046 * .985 * 2 ** (k / 12), min(.25, b * .3), .02) for k in range(-2, 11)]
-        hits += np.argmax(p) - 2 == n; s += b * .3
-    best = max(best, hits / len(tune))
+        hits += np.argmax(p) - 2 == n; s += b * .3; s += 1.2 * (beats % len(tune) == 0)
+    best = max(best, hits.real / max(1, hits.imag))
 show(best > .4, 'a jingle (Jingle Bells, kazoo)', f'its note is the strongest at {best * 100:.0f}% of its beats, with chance at 8%')
 end = x[int((at('Mute') + .4) * R):int((at('end') - .2) * R)]
 show(rms(end) < -80, 'Mute', f'{rms(end):.0f} dB afterwards')

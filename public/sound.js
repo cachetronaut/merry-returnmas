@@ -155,7 +155,8 @@ function perform(i) {
   };
   step();
 }
-function startBand() { for (let i = 0; i < size(); i++) later(() => perform(i), i * 400); }
+// They come in one at a time, after the bell, so you hear each one ruin the last.
+function startBand() { for (let i = 0; i < size(); i++) later(() => perform(i), 800 + i * 1500); }
 // The nearer the nearest deadline, the more of them play at once. On the last day it's all eight.
 export function setUrgency(days) {
   const n = days == null ? 1 : days <= 0 ? 8 : days <= 2 ? 6 : days <= 7 ? 4 : days <= 14 ? 3 : 2;
