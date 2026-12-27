@@ -56,6 +56,7 @@ export async function proveLive(open, visitor, show, head) {
 
     head('The model allowance: $0.10, enforced in code');
     g.cost = 0.012; const w = visitor(await open(8194, env)); await w.json('desk');
+    g.broke = true; const poor = await w.bring({ sample: 'jeans' }); show(poor.read.by === 'fallback' && (await w.json('services')).model === 'credit', 'connected with no credit: she says so', poor.read.line); g.broke = false;
     const mine = since(); let last; for (let i = 0; i < 6; i++) last = await w.bring({ sample: 'jeans' });
     const paid = mine().filter((c) => c.provider === 'openrouter').length;
     show(paid * g.cost <= 0.1 && paid >= 6 && /allowance/.test(last.read.line), `dear calls at $${g.cost} each stop before ten cents`, `${paid} calls, $${(paid * g.cost).toFixed(3)}`);

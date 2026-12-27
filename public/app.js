@@ -70,7 +70,7 @@ const JOBS = { box: ['Box', 'files the receipts', 'a practice folder does'], mod
 function showServices(now) {
   $('#mode-note').replaceChildren(...Object.entries(JOBS).map(([k, [name, does, instead]]) => {
     const s = now[k]; const real = !['standin', 'waiting'].includes(s);
-    const words = s === 'live' ? `${name} ${does}.` : s === 'down' ? `${name} ${does}, but didn't answer last time.` : s === 'budget' ? `${name} has spent its allowance, so ${instead}.`
+    const words = s === 'live' ? `${name} ${does}.` : s === 'down' ? `${name} ${does}, but didn't answer last time.` : s === 'budget' ? `${name} has spent its allowance, so ${instead}.` : s === 'credit' ? `${name} is connected but has no credit, so ${instead}.`
       : `${name} isn't connected${s === 'waiting' ? ' all the way' : ''} yet, so ${instead}.`;
     const li = el('li', {}, el('b', {}, real ? (s === 'live' ? 'Real' : 'Trouble') : 'Practice'), ` ${words}`); li.dataset.service = k; li.dataset.state = s; return li;
   }));
@@ -154,7 +154,7 @@ const steps = {
   async joke(d) {
     const j = d.joke;
     const groan = el('button', { className: 'works red', textContent: 'Groan' });
-    const score = el('small', {}, j ? `${j.by === 'fallback' ? "The model didn't answer, so this is from her joke book. " : ''}Flo picked the worst of ${j.considered}. Groan and she'll learn.` : '');
+    const score = el('small', {}, j ? `${j.by === 'fallback' ? 'The model is out, so this is from her joke book. ' : ''}Flo picked the worst of ${j.considered}. Groan and she'll learn.` : '');
     groan.onclick = async () => { fx('groan'); try { const r = await ask('groan', { joke: j.id }); score.textContent = `${r.groans} ${r.groans === 1 ? 'groan' : 'groans'}. ${r.line}`; } catch (e) { oops(e); } };
     print(el('div', { className: 'joke' }, el('blockquote', {}, d.line), score, j ? groan : null), 'end'); // the punchline at the bottom, so the date and stamp stay in view
     say(d.line, d.voice);

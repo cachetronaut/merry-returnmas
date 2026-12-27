@@ -17,6 +17,7 @@ export async function pretendGateway() {
     const [, provider, where] = /^\/v1\/gateway\/(\w+)\/conn_\w+(\/.*)$/.exec(url.pathname) || [];
     const text = raw.toString('latin1'); const body = /json/.test(req.headers['content-type'] || '') ? JSON.parse(raw.toString() || '{}') : null;
     g.calls.push({ provider, what: `${req.method} ${where}`, body, key: req.headers.authorization || req.headers['api-key'] });
+    if (g.broke && provider === 'openrouter') return say(403, { error: { code: 403, message: "This connection's prepaid OpenRouter credits are exhausted." } });
     if (g.down.has(provider)) return say(500, { error: 'on fire' });
     if (provider === 'box') {
       if (req.method === 'POST' && where === '/2.0/folders') {
