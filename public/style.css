@@ -197,4 +197,4 @@ footer { text-align: center; } footer p { margin-bottom: 10px; }
 .penned { position: relative; } .penned .clay { position: absolute; right: -30px; bottom: -40px; width: 148px; pointer-events: none; }
 /* nobody measured these */
 #board li { border: 16px solid transparent; border-image: url(/art/slab-paper.webp) 64 fill / 30px / 9px stretch; background: none; box-shadow: none; padding: 2px 0; rotate: -1.6deg; will-change: transform; } #board li:nth-child(even) { rotate: 1.9deg; margin: 0 -5px 0 7px; } #board li:nth-child(3n) { rotate: -.7deg; margin: 0 9px 0 -4px; }
-#board .n { scale: 1.22 .86; rotate: -9deg; text-shadow: 1px 1px 0 #ff7a86, 2px 4px 0 #7a0418, 3px 7px 5px #35062a77; } #board li:nth-child(even) .n { scale: .92 1.24; rotate: 7deg; } #board .n small { text-shadow: none; }
+#board .n { scale: 1.2 1.05; rotate: -9deg; text-shadow: 0 2px 0 #7a0418, 2px 5px 5px #35062a55; } #board li:nth-child(even) .n { scale: .95 1.2; rotate: 7deg; } #board .n small { text-shadow: none; }
