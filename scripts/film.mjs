@@ -41,7 +41,7 @@ try {
   await mark('open'); await p.wait(3800);
   await tap('#sample', 'sample gift');
   await p.until(`document.querySelector('.due')`, 9000); await mark('deadline');
-  await p.until(`document.querySelector('.stamp')`, 9000); await mark('shoebox');
+  await p.until(`document.querySelector('.stamp')`, 9000); await mark('filed');
   await p.until(`document.querySelector('.joke')`, 25000); await mark('joke');
   await p.until(`!regift.hidden && !document.querySelector('#sample').disabled`, 15000);
   await tap('.joke .works', 'Groan'); await p.wait(2300);
@@ -61,7 +61,7 @@ try {
   await tap('[data-say^="Refund"]', 'Refund'); await p.wait(2500);
   await tap('#mute', 'Mute'); await p.wait(4900); await mark('end');
   film.stdin.write('q'); await new Promise((r) => { film.on('exit', r); });
-  const note = await js(`({ note: letter.innerText, pen: pen.innerText, joke: document.querySelector('.joke').innerText, errors: ${JSON.stringify(p.log)} })`);
+  const note = await js(`({ stamp: document.querySelector('.stamp').innerText, note: letter.innerText, pen: pen.innerText, joke: document.querySelector('.joke').innerText, errors: ${JSON.stringify(p.log)} })`);
   await writeFile(`${out}.json`, JSON.stringify({ marks, ...note }, null, 1)); console.log(note);
   await js(`fetch('/api/reset', { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{}' }).then(() => 0)`);
 } finally { if (film?.exitCode === null) film.kill(); await c.close(); awake.kill(); xvfb.kill(); try { execFileSync('pactl', ['unload-module', sink]); execFileSync('pulseaudio', ['--kill']); } catch { /* already gone */ } }
