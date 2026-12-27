@@ -5,7 +5,7 @@ Calls I made while building, and why. Newest stage last.
 ## Stage 1 (Dec 26, 2026): the whole return on this Mac
 
 - **Node with no packages at all.** Server, storage and proof script use only what Node ships with. Nothing to install on a full disk, nothing to rebuild on the Sprite.
-- **One switch.** `CONNECTORS=standin` or `live`, in `lib/connectors/index.mjs`. `live` refuses to start until stage 2 builds it, so it can't quietly pretend.
+- **One switch (four since stage 5).** `CONNECTORS=standin` or `live`, in `lib/connectors/index.mjs`. `live` refuses to start until stage 2 builds it, so it can't quietly pretend.
 - **The stand-ins do real work.** The practice Box writes the file, reads it back and only then confirms. The practice Pinecone is a small vector index. The practice model reads typed lines, and the words tucked inside the sample photos and PDFs. It cannot read a stranger's photo, and Flo says so and asks for a typed line. Flo's practice voice is a synthesized squawk with the words on screen.
 - **The page says when it is practice.** The stamp reads "practice box, confirmed" and the footer explains. With live connectors the stamp will read "confirmed by Box".
 - **Five official store pages: Target, Walmart, Best Buy, Gap, IKEA.** I read each on Dec 26, 2026 and copied the rule, the link and the date into `lib/policies.mjs`. Macy's, Kohl's, REI, Costco and L.L.Bean blocked the reader, so Flo doesn't know those. Stored, not fetched live, because most stores block automated visits.
@@ -54,3 +54,18 @@ Calls I made while building, and why. Newest stage last.
 - **A bug from stage 3, found and fixed.** An approved regift showed an error instead of Flo's yes, because the picture it asked for had been renamed. The proof now presses that button on a real page.
 - **The proof now opens a real page** in the Chrome already on this Mac. The Sprite has no Chrome, so for the Sprite I run it from here through a private tunnel.
 - **Review 2 (GPT-6.3 Astra, design and use only): "Ship it. Keep the excess."** Three findings, all taken. A fake button's answer now shows on top of whatever the last one left on screen. HOOOOONK fits on its clay. The bell, siren and alarm clock got better jokes, which is to say worse ones.
+
+## Stage 5 (Dec 26, 2026, evening): the live code
+
+- **Four switches, no master switch.** Each service is live when its connector is in the Sprite's own list, and a stand-in otherwise. `CONNECTORS=standin` still holds everything back.
+- **Box and Pinecone have no understudy once they're live.** If Box doesn't confirm, it isn't filed. If the gift memory can't be checked, the answer to a regift is no. The model and the voice do have understudies, and Flo says when one stepped in.
+- **Flo can't read Box at all.** Box sends back a fingerprint of what it stored, and she compares it with what she sent. So there's no need to allow reading, and the gateway will be told to refuse it. If the folder name she wants is taken, she leaves that folder alone and makes a new one with the next number.
+- **Fly's Box connector doesn't pass on deletions.** The page now says that anything filed in the real Box stays there, and warns people before they add their own receipt.
+- **The model copies, code decides.** It copies the printed date and policy. Code turns them into a deadline. Anything it claims was typed has to be in what was typed.
+- **Claude Haiku 5.5, through OpenRouter.** It reads photos and PDFs at $0.10 per million tokens in and $0.50 out. My estimate is about a tenth of a cent per return. That's not measured, because there's no credit to measure it with.
+- **Ten cents in all, then $1 a day.** Money is set aside before each call and corrected after. `MODEL_TOTAL_USD=off` lifts the ten cents.
+- **Managed OpenRouter worked on the third try**, after two 502s. Its limit is $0 until somebody buys credit: "This connection's prepaid OpenRouter credits are exhausted."
+- **Free models get through that $0 limit, but they train on what they're sent**, so the desk doesn't use them. I used one with an invented sample to prove a real return: the reading and the note came from the model, for $0. The joke came from Flo's own book, which beat the model's. Photo reading worked once, then the free models were too busy.
+- **The proof has a third part** that runs the live code against a pretend gateway. It proves our side only. Box, Pinecone and Deepgram haven't been tried for real.
+- **What it caught:** a line starting with "from Marcus" was read as the gift, and a connector appearing mid-check sent her to the wrong memory. Rereading the code found a third: a gift the memory had missed could be approved for a regift.
+- **Deploys now really restart the desk.** Registering the service again wasn't enough when nothing about it had changed.

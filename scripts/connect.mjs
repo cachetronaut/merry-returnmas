@@ -25,9 +25,9 @@ const policy = (provider) => ({ name_prefix: ONLY, allowed_endpoints: MAY[provid
 // Anything sent goes in through a pipe, never on the command line.
 function fly(where, { method = 'GET', send } = {}) {
   return new Promise((ok, no) => {
-    const p = spawn(FLY, ['sprites', 'api', '-o', 'personal', where, ...(send ? ['-X', method, '-H', 'content-type: application/json', '-d', '@-'] : [])], { stdio: ['pipe', 'pipe', 'ignore'] });
+    const p = spawn(FLY, ['sprites', 'api', '-o', 'personal', where, ...(method !== 'GET' ? ['-X', method] : []), ...(send ? ['-H', 'content-type: application/json', '-d', '@-'] : [])], { stdio: ['pipe', 'pipe', 'ignore'] });
     let out = ''; p.stdout.on('data', (d) => { out += d; }); p.on('error', no); p.stdin.on('error', () => {});
-    p.on('close', (code) => { let d = null; try { d = JSON.parse(out.slice(out.indexOf('{'))); } catch { /* not an answer */ } if (code || !d) no(new Error(`Fly said no: ${d?.error || d?.message || `code ${code}`}`)); else ok(d); });
+    p.on('close', (code) => { let d = null; try { d = JSON.parse(out.slice(out.indexOf('{'))); } catch { /* not an answer */ } if (code || (!d && method !== 'DELETE')) no(new Error(`Fly said no: ${d?.error || d?.message || `code ${code}`}`)); else ok(d); });
     p.stdin.end(send ? JSON.stringify(send) : '');
   });
 }
@@ -58,10 +58,13 @@ try {
     for (const c of mine) show((await fly(`/v1/oauth/connections/${c.id}`, { method: 'PUT', send: { access_policy: policy(c.provider) } })).connection);
     if (!mine.length) console.log('Nothing to limit yet.');
   } else if (job === 'key' && ['pinecone', 'deepgram', 'openrouter'].includes(provider)) {
-    if ((await connections()).some((c) => c.provider === provider)) throw new Error(`${provider} is already connected. I left it alone.`);
+    const had = (await connections()).filter((c) => c.provider === provider);
+    if (had.some((c) => c.connection_type !== 'provisioned')) throw new Error(`${provider} is already connected. I left it alone.`);
     const api_key = await secret(provider);
     if (!/^[\x21-\x7e]{20,300}$/.test(api_key) || (provider === 'openrouter') !== api_key.startsWith('sk-or-')) throw new Error(`that doesn't look like a ${provider} key. Nothing was sent.`);
     show((await fly('/v1/oauth/connections/api_key', { method: 'POST', send: { provider, api_key, access_policy: policy(provider) } })).connection);
+    // Your own key takes over from the Fly-managed one. Fly refuses to remove that one if it still holds credit.
+    for (const c of had) await fly(`/v1/oauth/connections/${c.id}`, { method: 'DELETE' }).catch((e) => console.log(`The Fly-managed one is still there: ${e.message}`));
     console.log('Connected. Flo picks it up by herself within a minute.');
   } else console.log('list, box-link, limit, or key pinecone|deepgram|openrouter');
 } catch (e) { console.error(e.message); process.exitCode = 1; }
