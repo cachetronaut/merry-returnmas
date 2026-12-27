@@ -17,6 +17,7 @@ export async function proveLive(open, visitor, show, head) {
     g.waiting.add('box'); show((await state()).includes('box waiting') && !g.calls.length, 'connected but not let in yet still counts as practice'); g.waiting.clear();
     g.folders.push({ name: 'Merry Returnmas', id: '666', mine: false }); // somebody else's folder, same name
     g.on.add('box');
+    show((await state()).includes('box untried'), "just connected: it isn't called real until it has answered");
     const r = await v.bring({ sample: 'candle-warmer' });
     show(await state() === 'model standin, box live, pinecone standin, deepgram standin', 'Box turns up and goes live alone', await state());
     show(r.filed.box.ok && r.filed.box.by === 'live' && g.files.length === 2 && g.files.every((f) => f.parent.id !== '666'), "files land in the folder she made, never in one that was already there", r.filed.box.receipt.path);

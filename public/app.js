@@ -70,9 +70,9 @@ const JOBS = { box: ['Box', 'files the receipts', 'A practice folder fills in.']
 function showServices(now) {
   $('#mode-note').replaceChildren(...Object.entries(JOBS).map(([k, [name, does, instead]]) => {
     const s = now[k]; const real = !['standin', 'waiting'].includes(s);
-    const words = s === 'live' ? `${name} ${does}.` : s === 'down' ? `${name} ${does}, but didn't answer last time.` : s === 'budget' ? `${name} has spent its allowance. ${instead}` : s === 'credit' ? `${name} is connected but has no credit. ${instead}`
+    const words = s === 'live' ? `${name} ${does}.` : s === 'untried' ? `${name} is connected. Flo hasn't needed it since she woke up.` : s === 'down' ? `${name} ${does}, but didn't answer last time.` : s === 'budget' ? `${name} has spent its allowance. ${instead}` : s === 'credit' ? `${name} is connected but has no credit. ${instead}`
       : `${name} isn't connected${s === 'waiting' ? ' all the way' : ''} yet. ${instead}`;
-    const li = el('li', {}, el('b', {}, real ? (s === 'live' ? 'Real' : 'Trouble') : 'Practice'), ` ${words}`); li.dataset.service = k; li.dataset.state = s; return li;
+    const li = el('li', {}, el('b', {}, real ? ({ live: 'Real', untried: 'Untried' }[s] || 'Trouble') : 'Practice'), ` ${words}`); li.dataset.service = k; li.dataset.state = s; return li;
   }));
   $('#box-warning').hidden = ['standin', 'waiting'].includes(now.box);
 }
