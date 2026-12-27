@@ -13,7 +13,7 @@ export async function pretendGateway() {
     const chunks = []; for await (const c of req) chunks.push(c); const raw = Buffer.concat(chunks);
     const say = (code, body, type = 'application/json') => { res.writeHead(code, { 'content-type': type }); res.end(type === 'application/json' ? JSON.stringify(body) : body); };
     const here = `http://127.0.0.1:${server.address().port}/v1/gateway`; const url = new URL(req.url, here);
-    if (url.pathname === '/v1/gateway/list') return say(200, { connections: [...g.on].map((p) => ({ provider: p, gateway_base_url: `${here}/${p}/conn_${p}`, usage_snippet: '' })), restricted: [...g.waiting].map((provider) => ({ provider })), available: [] });
+    if (url.pathname === '/v1/gateway/list') return say(200, { connections: [...g.on].map((p) => ({ provider: p, gateway_base_url: `${here}/${p}/conn_${p}` })), restricted: [...g.waiting].map((provider) => ({ provider })), available: [] });
     const [, provider, where] = /^\/v1\/gateway\/(\w+)\/conn_\w+(\/.*)$/.exec(url.pathname) || [];
     const text = raw.toString('latin1'); const body = /json/.test(req.headers['content-type'] || '') ? JSON.parse(raw.toString() || '{}') : null;
     g.calls.push({ provider, what: `${req.method} ${where}`, body, key: req.headers.authorization || req.headers['api-key'] });
@@ -24,7 +24,7 @@ export async function pretendGateway() {
         if (g.folders.some((f) => f.name === body.name)) return say(409, { type: 'error', status: 409, code: 'item_name_in_use' });
         const f = { type: 'folder', id: String(9000 + g.folders.length), name: body.name, mine: true }; g.folders.push(f); return say(201, f);
       }
-      if (req.method === 'POST' && where === '/upload/2.0/files/content') {
+      if (req.method === 'POST' && where === '/upload/files/content') {
         const attributes = JSON.parse(/name="attributes"\r\n\r\n(.*?)\r\n--/s.exec(text)[1]);
         const start = text.indexOf('\r\n\r\n', text.indexOf('name="file"')) + 4; const bytes = raw.subarray(start, text.lastIndexOf('\r\n--'));
         if (text.indexOf('name="attributes"') > text.indexOf('name="file"')) return say(400, { code: 'metadata_after_file_contents' });

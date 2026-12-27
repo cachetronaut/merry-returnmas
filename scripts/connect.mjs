@@ -8,14 +8,14 @@
 import { spawn } from 'node:child_process';
 import os from 'node:os';
 import path from 'node:path';
-import { UPLOAD_PATHS } from '../lib/connectors/live-box.mjs';
+import { UPLOAD } from '../lib/connectors/live-box.mjs';
 import { CHAT } from '../lib/connectors/live-model.mjs';
 
 const FLY = process.env.FLY || path.join(os.homedir(), '.fly/bin/fly');
 const ONLY = 'hackmas';
 // Everything Flo calls. Fly refuses the rest. Box: make a folder and add a file. No listing, reading, changing or deleting.
 const MAY = {
-  box: ['/2.0/folders', ...UPLOAD_PATHS],
+  box: ['/2.0/folders', UPLOAD],
   pinecone: ['/embed', '/indexes', '/indexes/returnmas-gifts', '/indexes/returnmas-gifts/*'],
   deepgram: ['/v1/speak*'],
   openrouter: [CHAT],

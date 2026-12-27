@@ -24,7 +24,7 @@ export async function proveLive(open, visitor, show, head) {
     show(r.filed.box.ok && r.filed.box.by === 'live' && g.files.length === 2 && g.files.every((f) => f.parent.id !== '666'), "files land in the folder she made, never in one that was already there", r.filed.box.receipt.path);
     for (const s of ['jeans', 'waffle-iron', 'slippers']) await v.bring({ sample: s });
     const asked = [...new Set(g.calls.map((c) => c.what))];
-    show(asked.every((w) => w === 'POST /2.0/folders' || /^POST \/upload\/[\w./]*files\/content$/.test(w)) && g.folders.filter((f) => f.mine).length === 1, 'the only things she ever asks Box: make one folder, add a file', asked.join(', '));
+    show(asked.every((w) => w === 'POST /2.0/folders' || w === 'POST /upload/files/content') && g.folders.filter((f) => f.mine).length === 1, 'the only things she ever asks Box: make one folder, add a file', asked.join(', '));
     g.down.add('box'); const bad = await v.bring({ sample: 'jeans' });
     show(!bad.filed.box.ok && /NOT filed/.test(bad.filed.line) && (await state()).includes('box down'), 'Box stops answering: not filed, and the page says so', bad.filed.line); g.down.clear();
 
