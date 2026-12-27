@@ -21,3 +21,5 @@
 - **Every take is different.** The model writes a new note each time, and "days left" changes daily.
 - **The free model may be busy.** The line under the note says who wrote it. If it wasn't the model, film again a minute later.
 - **`scripts/listen.py` checks the sound.** It fails a take that's silent, clipped, or where you can't pick out the bell, the first tune or the horn.
+
+**Box is live now.** The draft was filmed the day before, so it shows the shoebox. A new take would show the Box stamp instead, and each take leaves two or more files in the real Box for good.

@@ -90,3 +90,10 @@ Calls I made while building, and why. Newest stage last.
 - **Installed on the Sprite for filming:** Chrome from Google, and ffmpeg, Xvfb, PulseAudio and an emoji font from Ubuntu. Nothing new on the Mac.
 - **The film itself isn't in git.** It's in `demo/`, which is ignored.
 - **One Astra review of the film.** It said yes to both questions: ugly on purpose, and clear within ten seconds. It asked for three things, and all three are in: an opening line about the receipt, not the toaster, Flo's wing over the note, and lumpier countdown cards. It judged still frames and didn't hear the sound.
+
+## Stage 8 (Dec 27, 2026): the real Box
+
+- **Box is connected, and it was limited before anything was filed.** The Sprite may make a folder and add files. Listing, reading, searching and account details all came back refused.
+- **Flo files in a folder she made.** She leaves every other folder alone.
+- **The first try failed, and she said so.** I'd guessed at the upload address. Fly answers a wrong one with "not supported", not "not found", so she never got to the right one. Now there's one address, the one in Fly's own example. The second try filed the sample photo and its details, and Box's fingerprint matched both.
+- **Live is now opt-in.** Only `CONNECTORS=auto` goes live, and only the Sprite's service sets it, so a test can't write to the real Box by accident.
