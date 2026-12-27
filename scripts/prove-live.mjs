@@ -42,12 +42,12 @@ export async function proveLive(open, visitor, show, head) {
     const heard = await v.call((await v.json('desk')).voice); show(heard.headers.get('x-flo-voice') === 'live' && heard.headers.get('content-type') === 'audio/mpeg', 'Deepgram turns up: a real voice');
     g.down.add('deepgram'); const spare = await v.call(back.voice); show(spare.headers.get('x-flo-voice') === 'fallback' && (await state()).includes('deepgram down'), 'it stops: the spare squawk, labelled as one'); g.down.clear();
 
-    g.on.add('openrouter'); g.funny = true; const calls = since();
+    g.on.add('openrouter'); const calls = since();
     const photo = { base64: (await readFile(path.join(import.meta.dirname, '../samples/umbrella.png'))).toString('base64') };
     const seen = await v.bring({ text: 'from Marcus', file: photo });
     show(seen.read.by === 'live' && seen.read.item === 'disco ball' && seen.read.giver === 'Marcus' && seen.deadline.deadline.date === '2027-01-07', 'with a paid model allowed, it reads a photo; code sets the date, and orders printed on a receipt do nothing', `${seen.read.item}, ${seen.deadline.deadline.date}`);
-    show(seen.joke.joke.by === 'live' && seen.note.note.by === 'live' && calls().length > 0, 'and writes the joke and the note', seen.joke.line);
-    g.funny = false; const plain = await v.bring({ text: 'glow stick, too dim' });
+    show((seen.joke.joke.by === 'live' || seen.joke.joke.tried) && seen.note.note.by === 'live' && calls().length > 0, 'and writes the joke and the note', seen.joke.line);
+    const plain = await v.bring({ text: 'glow stick, too dim' });
     show(!plain.read.store && !plain.read.giver && !plain.read.purchaseDate && plain.deadline.deadline.status === 'unknown', "what nobody typed doesn't count, whatever the model says", plain.deadline.line);
     g.down.add('openrouter'); const old = await v.bring({ text: 'boomerang from Marcus, Target, bought Dec 18, it keeps coming back' });
     show(old.read.by === 'fallback' && /old way/.test(old.read.line) && old.deadline.deadline.date && old.joke.joke.by !== 'live' && old.note.note.by === 'fallback', 'the model stops: rules and the joke book take over, and she says so', old.read.line);
@@ -58,11 +58,11 @@ export async function proveLive(open, visitor, show, head) {
 
     head('Sample gifts may go to a free model. A visitor\'s own gift may not (this is how the desk runs)');
     g.cost = 0; const n = visitor(await open(8195, env)); await n.json('desk'); const models = since();
-    const sweater = await n.bring({ sample: 'flamingo-sweater' }); g.funny = true; const again = await n.bring({ sample: 'candle-warmer' }); g.funny = false;
+    const sweater = await n.bring({ sample: 'flamingo-sweater' }); let again; let turns = 0; do { again = await n.bring({ sample: 'cactus' }); turns++; } while (again.joke.joke.by !== 'live' && turns < 9);
     const asks = models().filter((c) => c.provider === 'openrouter');
-    show(asks.length === 2 && asks.every((c) => c.body.models.every((m) => m.endsWith(':free')) && c.body.provider.max_price.prompt === 0 && c.body.provider.max_price.completion === 0), 'a sample: one call, free models only, price ceiling $0', asks[0]?.body.models.join(', '));
-    show(sweater.note.note.by === 'live' && sweater.joke.joke.by === 'book', "the model writes the note, and Flo's joke beats its ordinary one", sweater.joke.line);
-    show(again.joke.joke.by === 'live' && /candle warmer/.test(again.joke.line), "a better one from the model wins, but only if it's about the item", again.joke.line);
+    show(asks.length === 1 + turns && asks.every((c) => c.body.models.every((m) => m.endsWith(':free')) && c.body.provider.max_price.prompt === 0 && c.body.provider.max_price.completion === 0), 'a sample: one call, free models only, price ceiling $0', asks[0]?.body.models.join(', '));
+    show(sweater.note.note.by === 'live' && sweater.joke.joke.by === 'book' && /corker/.test(sweater.joke.joke.tried), "the model writes the note; Flo's own joke wins, with the model's as runner-up", `${sweater.joke.line} / ${sweater.joke.joke.tried}`);
+    show(/cactus.*corker/.test(again.joke.line), "once hers about an item run out, the model's goes next, and only one that's about the item", `turn ${turns}: ${again.joke.line}`);
     const count = since(); const quiet = () => count().filter((c) => c.provider === 'openrouter'); const mine2 = await n.bring({ text: 'ukulele from Zebediah, too loud' }); await n.json('note', { id: mine2.done.id, tone: 'extra' });
     const pic = await n.bring({ text: 'ukulele', file: photo }); await n.bring({ file: photo }); await n.json('note', { id: sweater.done.id, tone: 'warm', sample: 'omg thx' }); await n.bring({ sample: 'jeans', voiceSample: 'omg thx' });
     show(!quiet().length && mine2.read.by === 'rules' && mine2.joke.joke.by === 'rules' && pic.read.by === 'rules', "a visitor's gift, photo, or way of writing: no model is ever asked", `${quiet().length} model calls. ${mine2.read.line}`);
