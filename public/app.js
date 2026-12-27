@@ -154,7 +154,7 @@ const steps = {
   async joke(d) {
     const j = d.joke;
     const groan = el('button', { className: 'works red', textContent: 'Groan' });
-    const score = el('small', {}, j ? `${j.by === 'fallback' ? 'The model is out, so this is from her joke book. ' : ''}Flo picked the worst of ${j.considered}. Groan and she'll learn.` : '');
+    const score = el('small', {}, j ? `${j.by === 'fallback' || j.by === 'book' ? 'This one is from her own joke book. ' : ''}Flo picked the worst of ${j.considered}. Groan and she'll learn.` : '');
     groan.onclick = async () => { fx('groan'); try { const r = await ask('groan', { joke: j.id }); score.textContent = `${r.groans} ${r.groans === 1 ? 'groan' : 'groans'}. ${r.line}`; } catch (e) { oops(e); } };
     print(el('div', { className: 'joke' }, el('blockquote', {}, d.line), score, j ? groan : null), 'end'); // the punchline at the bottom, so the date and stamp stay in view
     say(d.line, d.voice);

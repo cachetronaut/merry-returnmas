@@ -48,7 +48,7 @@ export async function proveLive(open, visitor, show, head) {
     const plain = await v.bring({ text: 'glow stick, too dim' });
     show(!plain.read.store && !plain.read.giver && !plain.read.purchaseDate && plain.deadline.deadline.status === 'unknown', "what nobody typed doesn't count, whatever the model says", plain.deadline.line);
     g.down.add('openrouter'); const old = await v.bring({ sample: 'boomerang' });
-    show(old.read.by === 'fallback' && /old way/.test(old.read.line) && old.deadline.deadline.date === '2027-01-01' && old.joke.joke.by === 'fallback' && old.note.note.by === 'fallback', 'the model stops: rules and the joke book take over, and she says so', old.read.line);
+    show(old.read.by === 'fallback' && /old way/.test(old.read.line) && old.deadline.deadline.date === '2027-01-01' && old.joke.joke.by !== 'live' && old.note.note.by === 'fallback', 'the model stops: rules and the joke book take over, and she says so', old.read.line);
     const blind = await v.bring({ file: { base64: photo.base64 } }); show(blind.read?.by === 'fallback' || /glasses/.test(blind.stuck?.line), 'a photo she then has to read by the rules'); g.down.clear();
     show(g.calls.every((c) => !c.key), 'no key anywhere in what she sends', `${g.calls.length} calls`);
     const page = JSON.stringify(g.calls.map((c) => c.body)) + g.files.map((f) => f.name).join(); show(!page.includes((v.cookie() || 'desk=none').split('=')[1]), "a visitor's private desk key never leaves the desk");
