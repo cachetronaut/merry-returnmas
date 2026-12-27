@@ -74,7 +74,7 @@ function showServices(now) {
       : `${name} isn't connected${s === 'waiting' ? ' all the way' : ''} yet. ${instead}`;
     const li = el('li', {}, el('b', {}, real ? ({ live: 'Real', untried: 'Untried' }[s] || 'Trouble') : 'Practice'), ` ${words}`); li.dataset.service = k; li.dataset.state = s; return li;
   }));
-  $('#box-warning').hidden = ['standin', 'waiting'].includes(now.box);
+  $('#box-warning').hidden = $('#box-stays').hidden = ['standin', 'waiting'].includes(now.box);
 }
 onVoice((by) => { if (by === 'fallback') { $('#says').append(el('small', {}, " (That was my spare squawk. My real voice didn't answer.)")); ask('services').then(showServices, () => {}); } });
 

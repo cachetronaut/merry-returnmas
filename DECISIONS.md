@@ -69,3 +69,10 @@ Calls I made while building, and why. Newest stage last.
 - **The proof has a third part** that runs the live code against a pretend gateway. It proves our side only. Box, Pinecone and Deepgram haven't been tried for real.
 - **What it caught:** a line starting with "from Marcus" was read as the gift, and a connector appearing mid-check sent her to the wrong memory. Rereading the code found a third: a gift the memory had missed could be approved for a regift.
 - **Deploys now really restart the desk.** Registering the service again wasn't enough when nothing about it had changed.
+
+## Stage 6 (Dec 26, 2026, night): an entry that stands on what's connected
+
+- **The model works for the samples, for $0.** A free model writes the note and tries out jokes for the invented sample gifts, in one call per return. OpenRouter limits free calls per day. When they run out, Flo does it all herself and says so.
+- **A visitor's gift never reaches a model.** The check comes before anything is built or sent. That covers the item, the photo, how they write, and names they've added, even if those would have come up in a later sample.
+- **Flo's jokes go first.** I let the model say when its joke beat hers. It claimed "It really stuck out its neck" beats "I guess it didn't fit the bill". So now hers win while she has any about that item. The model's best try is the runner-up, and it takes over once hers run out. Its jokes have to name the item and end on the double meaning.
+- **Still needs a decision: a licence for our own code.** There isn't one, which means all rights reserved.
