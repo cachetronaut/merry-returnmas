@@ -53,6 +53,7 @@
   <label class="works teal file" for="file"><span id="file-name">Add a receipt photo or PDF</span><input id="file" type="file" accept="image/*,application/pdf"></label>
   <label for="voice-sample">How do you write? Paste a text you'd send <span class="soft">(optional, so the note sounds like you)</span></label>
   <textarea id="voice-sample" rows="2" maxlength="600" placeholder="omg thank you!! see you sunday xo"></textarea>
+  <p class="soft" id="box-warning" hidden>Flo files this in a real Box folder that belongs to whoever runs this desk, and she can't delete it afterwards. Don't use a receipt with anything private on it.</p>
   <p class="oops" id="own-oops" role="alert"></p>
   <button class="works red big" type="submit">Show it to Flo</button>
 </form>
@@ -101,8 +102,9 @@
 
 <footer class="slab white">
   <p class="visits">You are visitor number <b id="visits">0000001</b></p>
-  <p id="mode-note"></p>
-  <p>This desk is a demo with an invented family. It sweeps itself clean a day after you open it, uploads included.</p>
+  <p><b>What's real at this desk right now</b></p>
+  <ul id="mode-note"></ul>
+  <p>This desk is a demo with an invented family. Your desk sweeps itself clean a day after you open it. Anything filed in the real Box stays there, because Flo isn't allowed to delete.</p>
   <button class="works yellow" id="reset">Sweep my desk now</button>
 </footer>
 </main>

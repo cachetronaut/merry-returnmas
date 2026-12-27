@@ -1,7 +1,7 @@
 import { openFakes } from './fakes.js';
 import { JOKES } from './jokes.js';
 import { propFor } from './props.js';
-import { EFFECTS, fx, isMuted, nowPlaying, setMuted, setUrgency, speak, TUNES, wake } from './sound.js';
+import { EFFECTS, fx, isMuted, nowPlaying, onVoice, setMuted, setUrgency, speak, TUNES, wake } from './sound.js';
 
 const $ = (s) => document.querySelector(s);
 const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids.filter((k) => k != null)); return e; };
@@ -65,10 +65,23 @@ async function ask(path, body) {
 function say(line, voice) { $('#says').textContent = line; if (voice) speak(voice); }
 const oops = (e) => { say(e instanceof TypeError ? "I can't reach the desk. Check your connection and try again." : e.message); fx('honk'); };
 
+// Which services are real right now. The server says; this never guesses.
+const JOBS = { box: ['Box', 'files the receipts', 'a practice folder does'], model: ['The model', 'reads photos and writes jokes and notes', "rules and Flo's own joke book do, and she can't read photos"], pinecone: ['Pinecone', 'remembers who gave what', 'a small practice memory does'], deepgram: ['Deepgram', "is Flo's voice", 'a squawk is'] };
+function showServices(now) {
+  $('#mode-note').replaceChildren(...Object.entries(JOBS).map(([k, [name, does, instead]]) => {
+    const s = now[k]; const real = !['standin', 'waiting'].includes(s);
+    const words = s === 'live' ? `${name} ${does}.` : s === 'down' ? `${name} ${does}, but didn't answer last time.` : s === 'budget' ? `${name} has spent its allowance, so ${instead}.`
+      : `${name} isn't connected${s === 'waiting' ? ' all the way' : ''} yet, so ${instead}.`;
+    const li = el('li', {}, el('b', {}, real ? (s === 'live' ? 'Real' : 'Trouble') : 'Practice'), ` ${words}`); li.dataset.service = k; li.dataset.state = s; return li;
+  }));
+  $('#box-warning').hidden = ['standin', 'waiting'].includes(now.box);
+}
+onVoice((by) => { if (by === 'fallback') { $('#says').append(el('small', {}, " (That was my spare squawk. My real voice didn't answer.)")); ask('services').then(showServices, () => {}); } });
+
 let desk = null; let current = null; let nextSample = 0; let busy = false; let tone = 'warm';
 function showDesk(d) {
   desk = d;
-  $('#mode-note').textContent = d.mode === 'standin' ? "Practice run: Box, Pinecone, Deepgram and the model are stand-ins on this computer. Nothing leaves it. Flo's voice is a stand-in too. She's sorry." : '';
+  showServices(d.services);
   $('#visits').textContent = String(d.visits).padStart(7, '0');
   const webcal = new URL(d.calendar, location.href); $('#cal').href = webcal.href.replace(/^https?/, 'webcal');
   $('#board').replaceChildren(...d.board.map(({ id, item, giver, store, deadline: q }) => {
@@ -128,7 +141,7 @@ const steps = {
   },
   async deadline(d) { current.deadline = d.deadline; print(dueBlock(d.deadline)); say(d.line, d.voice); await pause(3000); },
   async filed(d) {
-    const s = d.box.ok ? el('div', { className: 'stamp' }, 'Filed in Box', el('small', {}, desk?.mode === 'standin' ? 'practice box, confirmed' : 'confirmed by Box'), el('small', {}, `file ${d.box.receipt.id}`))
+    const s = d.box.ok ? el('div', { className: 'stamp' }, d.box.by === 'live' ? 'Filed in Box' : 'Filed in practice Box', el('small', {}, d.box.by === 'live' ? 'confirmed by Box' : 'not the real one yet'), el('small', {}, `file ${d.box.receipt.id}`))
       : el('div', { className: 'stamp no' }, 'Not filed', el('small', {}, "Box didn't confirm"));
     s.classList.add('print'); $('#receipt').append(s); fx('thump'); look(s); say(d.line); await pause(1500);
   },
@@ -141,7 +154,7 @@ const steps = {
   async joke(d) {
     const j = d.joke;
     const groan = el('button', { className: 'works red', textContent: 'Groan' });
-    const score = el('small', {}, j ? `Flo picked the worst of ${j.considered}. Groan and she'll learn.` : '');
+    const score = el('small', {}, j ? `${j.by === 'fallback' ? "The model didn't answer, so this is from her joke book. " : ''}Flo picked the worst of ${j.considered}. Groan and she'll learn.` : '');
     groan.onclick = async () => { fx('groan'); try { const r = await ask('groan', { joke: j.id }); score.textContent = `${r.groans} ${r.groans === 1 ? 'groan' : 'groans'}. ${r.line}`; } catch (e) { oops(e); } };
     print(el('div', { className: 'joke' }, el('blockquote', {}, d.line), score, j ? groan : null), 'end'); // the punchline at the bottom, so the date and stamp stay in view
     say(d.line, d.voice);

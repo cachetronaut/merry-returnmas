@@ -2,12 +2,12 @@ import { createServer } from 'node:http';
 import { createReadStream } from 'node:fs';
 import { mkdir, readFile, stat, writeFile } from 'node:fs/promises';
 import path from 'node:path';
-import { mode } from './lib/connectors/index.mjs';
+import { services } from './lib/connectors/index.mjs';
 import { feed } from './lib/calendar.mjs';
 import { byCalendar, inLine, load, openDesk, rememberGift, save, sweep, wipe } from './lib/desk.mjs';
 import { isDate } from './lib/deadline.mjs';
 import { groan } from './lib/jokes.mjs';
-import { tooMany } from './lib/meter.mjs';
+import { LIMITS, tooMany } from './lib/meter.mjs';
 import { writeNote } from './lib/notes.mjs';
 import { DATA, ROOT } from './lib/paths.mjs';
 import { checkRegift, findPerson } from './lib/regift.mjs';
@@ -67,7 +67,7 @@ async function myDesk(req, res, tz) {
 
 async function deskView(desk) {
   const n = nag(desk);
-  return { mode, visits: await visits(), count: desk.count, people: desk.people, gifts: desk.gifts.map(({ id, item, giver }) => ({ id, item, giver })), board: n.board, nearest: n.nearest,
+  return { services: await services(), visits: await visits(), count: desk.count, people: desk.people, gifts: desk.gifts.map(({ id, item, giver }) => ({ id, item, giver })), board: n.board, nearest: n.nearest,
     line: n.line, voice: await say(n.line), calendar: `/calendar/${desk.calendar}.ics`, samples: SAMPLES.map(({ id, text }) => ({ id, text })) };
 }
 
@@ -77,6 +77,7 @@ async function api(req, res, url) {
   const input = req.method === 'GET' ? {} : await body(req);
   let desk = await myDesk(req, res, url.searchParams.get('tz') || undefined);
 
+  if (route === 'GET /api/services') return json(res, 200, await services());
   if (route === 'GET /api/desk') return json(res, 200, await deskView(desk));
 
   if (route === 'POST /api/reset') { await inLine(desk.id, () => wipe(desk.id)); res.setHeader('set-cookie', 'desk=; Path=/; Max-Age=0'); return json(res, 200, { ok: true }); }
@@ -176,7 +177,7 @@ const server = createServer(async (req, res) => {
     if (voice) {
       const v = await hear(voice[1]).catch(() => null);
       if (!v) throw new Refuse(404, 'Flo has laryngitis.');
-      res.writeHead(200, { 'content-type': v.mime, 'content-length': v.bytes.length, 'cache-control': 'private, max-age=86400' });
+      res.writeHead(200, { 'content-type': v.mime, 'content-length': v.bytes.length, 'x-flo-voice': v.by, 'cache-control': v.by === 'live' ? 'private, max-age=86400' : 'no-store' });
       return res.end(v.bytes);
     }
     const cal = /^\/calendar\/([a-f0-9]{32})\.ics$/.exec(url.pathname);
@@ -196,5 +197,5 @@ const server = createServer(async (req, res) => {
   }
 });
 
-server.listen(PORT, HOST, () => console.log(`Merry Returnmas is open at http://${HOST}:${PORT} (connectors: ${mode})`));
+server.listen(PORT, HOST, () => console.log(`Merry Returnmas is open at http://${HOST}:${PORT} (model may spend $${LIMITS.model.total} in all, $${LIMITS.model.day} a day)`));
 setInterval(sweep, 3600e3).unref();

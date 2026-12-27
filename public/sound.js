@@ -170,12 +170,16 @@ export function pileOn() {
   clearTimeout(encoreOff); timers.delete(encoreOff); encoreOff = later(() => { encore = 0; }, 25000);
 }
 
+let tellVoice = () => {};
+export const onVoice = (f) => { tellVoice = f; }; // told who spoke: the real voice, the practice one, or the spare
 export async function speak(url) {
   if (!ready() || !url) return;
   const job = ++voiceJob;
   try {
-    const sound = await ctx.decodeAudioData(await (await fetch(url)).arrayBuffer());
+    const r = await fetch(url);
+    const sound = await ctx.decodeAudioData(await r.arrayBuffer());
     if (!ready() || job !== voiceJob) return;
+    tellVoice(r.headers.get('x-flo-voice'));
     const s = track(ctx.createBufferSource()); s.buffer = sound; const g = ctx.createGain(); g.gain.value = 0.75; s.connect(g); g.connect(out); s.start();
     duck(sound.duration);
   } catch { /* the words are on screen anyway */ }

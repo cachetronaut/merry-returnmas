@@ -31,7 +31,7 @@ export async function provePage(base, show, head) {
     await p.tap('#sample');
     for (const i of [2, 7, 12, 23]) { await press(i); await p.wait(250); }
     await p.until(`!document.querySelector('#regift').hidden && document.querySelector('.stamp')`, 40000);
-    show(await js(`document.querySelector('.stamp').innerText.includes('Filed in Box') && !!document.querySelector('.joke blockquote').innerText && !!letter.innerText`), 'deadline, filing, joke and note all still arrive', flat(await js(`document.querySelector('.due').innerText`)).slice(0, 45));
+    show(await js(`document.querySelector('.stamp').innerText.startsWith('Filed in') && !!document.querySelector('.joke blockquote').innerText && !!letter.innerText`), 'deadline, filing, joke and note all still arrive', flat(await js(`document.querySelector('.due').innerText`)).slice(0, 45));
     await p.until(`!document.querySelector('#sample').disabled`);
     for (const [to, want] of [['Uncle Gary', 'stop'], ['Marcus', 'yellow']]) {
       await js(`document.querySelector('#to').value = '${to}'`); await p.tap('#regift-form button');

@@ -1,6 +1,7 @@
 // Drives the real server through the "Done means" list and prints what happened. Not a unit test in sight.
 // Run: npm run prove      (starts its own servers on spare ports with throwaway data, then cleans up)
 //      DESK=http://127.0.0.1:8080 npm run prove      (against a desk that is already running; it sweeps up after itself)
+//      PART=desk, PART=live or PART=page runs one part, so they can go side by side
 import { spawn } from 'node:child_process';
 import { mkdtemp, readFile, rm } from 'node:fs/promises';
 import os from 'node:os';
@@ -8,6 +9,7 @@ import path from 'node:path';
 import { BANK, BY_REASON, GENERIC } from '../lib/connectors/standin-jokes.mjs';
 import { JOKES } from '../public/jokes.js';
 import { SAMPLES } from '../samples/samples.mjs';
+import { proveLive } from './prove-live.mjs';
 import { provePage } from './prove-page.mjs';
 
 const root = path.join(import.meta.dirname, '..');
@@ -18,7 +20,7 @@ const show = (ok, what, detail = '') => { if (!ok) bad++; console.log(`${ok ? ' 
 const head = (t) => console.log(`\n${t}`);
 
 async function open(port, env = {}) {
-  const p = spawn(process.execPath, ['server.mjs'], { cwd: root, env: { ...process.env, PORT: port, DATA_DIR: path.join(dir, String(port)), ...env }, stdio: ['ignore', 'pipe', 'pipe'] });
+  const p = spawn(process.execPath, ['server.mjs'], { cwd: root, env: { ...process.env, CONNECTORS: 'standin', PORT: port, DATA_DIR: path.join(dir, String(port)), ...env }, stdio: ['ignore', 'pipe', process.env.LOUD ? 'inherit' : 'ignore'] });
   running.push(p);
   await new Promise((ok, no) => { p.stdout.once('data', ok); p.once('exit', () => no(new Error('server did not start'))); });
   return `http://127.0.0.1:${port}`;
@@ -31,15 +33,27 @@ function visitor(base) {
     return r;
   };
   return {
-    call,
+    call, cookie: () => cookie,
     json: async (w, b) => (await call(`/api/${w}`, b)).json(),
     async bring(job) { const out = {}; for (const l of (await (await call('/api/returns', job)).text()).trim().split('\n')) { const e = JSON.parse(l); out[e.step] = e; } return out; },
   };
 }
 
+const part = (p) => !process.env.PART || process.env.PART === p;
 try {
+  if (part('desk')) await proveDesk();
+  if (part('live')) await proveLive(open, visitor, show, head);
+  if (part('page')) await provePage(process.env.DESK || await open(8191), show, head);
+} catch (e) { bad++; console.error(e); } finally {
+  running.forEach((p) => p.kill());
+  await rm(dir, { recursive: true, force: true });
+}
+console.log(bad ? `\n${bad} went wrong.` : '\nAll good.');
+process.exitCode = bad ? 1 : 0;
+
+async function proveDesk() {
   // DESK=http://127.0.0.1:8080 drives a desk that's already open, such as the one on the Sprite.
-  const base = process.env.DESK || await open(8191);
+  const base = process.env.DESK || await open(8190);
   console.log(`Driving ${process.env.DESK ? `the desk already open at ${base}` : 'a fresh copy of the server'}`);
   const v = visitor(base);
   await v.json('desk');
@@ -148,11 +162,4 @@ try {
   show(!r.filed.box.ok && /NOT filed/.test(r.filed.line), 'no "Filed in Box" without a yes from Box', r.filed.line);
   const no = await c.json('regift', { giftId: r.done.id, to: 'Marcus' });
   show(!no.ok && no.kind === 'cannot-check', "no regift she can't check", no.line);
-
-  await provePage(base, show, head);
-} catch (e) { bad++; console.error(e); } finally {
-  running.forEach((p) => p.kill());
-  await rm(dir, { recursive: true, force: true });
 }
-console.log(bad ? `\n${bad} went wrong.` : '\nAll good.');
-process.exitCode = bad ? 1 : 0;
