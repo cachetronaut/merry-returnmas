@@ -18,13 +18,17 @@ One small Node server on one Fly Sprite. No packages, no build step. It runs as 
 
 ## Connectors
 
-**OpenRouter** is the connector in use, through Fly's gateway, so there's no key on the Sprite. For the built-in sample gifts, a free AI model writes the thank-you note and tries to out-joke Flo. Code checks both. Flo's own jokes go first, and the model's best try is printed as the runner-up. If the model is busy, Flo does it all herself and says so.
+Two are in use, both through Fly's gateway, so there's no key on the Sprite.
+
+**OpenRouter.** For the built-in sample gifts, a free AI model writes the thank-you note and tries to out-joke Flo. Code checks both. Flo's own jokes go first, and the model's best try is printed as the runner-up. Fly lets her make one kind of call, a chat request. If the model is busy, Flo does it all herself and says so.
+
+**Box.** Flo files the receipt and a small file of its details in a folder she made. The "Filed in Box" stamp only comes down once Box sends back a file number and a fingerprint that matches what she sent. Fly lets her make a folder and add a file. It refuses everything else, so she can't list, open, search or delete anything in that account, her own files included.
 
 **Your own gifts never go to an AI model.** Free models train on what they're sent, so Flo handles yours with plain rules and her own joke book. She can't read photos that way, so she asks you to type what it is.
 
-Box is connected too. Flo can make her own folder and add files to it, and Fly refuses everything else, reading included. Pinecone and Deepgram have live code behind their own switches, but aren't connected. Practice versions fill in, and that code has only been run against a pretend gateway. The bottom of the page always says what's real.
+Pinecone and Deepgram have live code behind their own switches, but aren't connected. Practice versions fill in, and that code has only been run against a pretend gateway. The bottom of the page always says what's real.
 
-The model proposes, code decides. The model never sets a date, files anything or approves a regift. The connector is limited to one Sprite and one kind of call, and the spending limit is in code.
+The model proposes, code decides. The model never sets a date, files anything or approves a regift. Both connectors are limited to Sprites whose names start with `hackmas`, and the spending limit is in code.
 
 ## Run it
 
