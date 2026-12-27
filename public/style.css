@@ -175,7 +175,7 @@ footer { text-align: center; } footer p { margin-bottom: 10px; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
 @media print {
-  body { background: none; padding: 0; } body > :not(main), main > :not(#counter), #counter > :not(#note), #note > :not(#letter) { display: none !important; }
+  body { background: none; padding: 0; } body > :not(main), main > :not(#counter), #counter > :not(#note), #note > :not(.penned), .penned > :not(#letter) { display: none !important; }
   #counter, #note, #letter { border: 0; border-image: none; width: auto; margin: 0; } #letter { font-size: 22px; padding: 12vh 8vw; }
 }
 
@@ -194,3 +194,7 @@ footer { text-align: center; } footer p { margin-bottom: 10px; }
 .gag p { position: absolute; left: 58%; top: 2%; padding: 8px 18px 4px; font: 700 34px/1.1 var(--lump); background: #fff; border-radius: 18px 14px 20px 12px; box-shadow: inset -3px -4px 5px #b9a6b588, 2px 5px 6px #3a053066; rotate: 5deg; animation: pop .2s 1.05s steps(3) both; } @keyframes pop { from { scale: 0 } }
 
 .hushed { background-color: #6b6b6b; background-blend-mode: luminosity; } #sock:not([hidden]) ~ p { padding-left: 38px; }
+.penned { position: relative; } .penned .clay { position: absolute; right: -30px; bottom: -40px; width: 148px; pointer-events: none; }
+/* nobody measured these */
+#board li { border: 16px solid transparent; border-image: url(/art/slab-paper.webp) 64 fill / 30px / 9px stretch; background: none; box-shadow: none; padding: 2px 0; rotate: -1.6deg; will-change: transform; } #board li:nth-child(even) { rotate: 1.9deg; margin: 0 -5px 0 7px; } #board li:nth-child(3n) { rotate: -.7deg; margin: 0 9px 0 -4px; }
+#board .n { scale: 1.22 .86; rotate: -9deg; text-shadow: 1px 1px 0 #ff7a86, 2px 4px 0 #7a0418, 3px 7px 5px #35062a77; } #board li:nth-child(even) .n { scale: .92 1.24; rotate: 7deg; } #board .n small { text-shadow: none; }

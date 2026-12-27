@@ -1,28 +1,23 @@
-# The demo, about 70 seconds, on a phone screen
+# The demo, about 65 seconds, on a phone screen
 
-Sound on, from the first tap. Portrait, 390 by 780. Start from a fresh desk ("Sweep my desk now") so the visitor sees what a stranger sees. The times come from a rehearsal, plus room to breathe.
+`node scripts/film.mjs /tmp/take.mkv` films this on the Sprite in one real-time take. It uses the real page, the page's own sound and the live model. Nothing is cut or sped up. The clay fingerprint on each tap is added by that script, so visitors never see it.
 
-| Time | On screen | Do | What it shows |
-|---|---|---|---|
-| 0:00 | Flo, the clay logo, Santa, the snowman | Hold still for 4 seconds | The look |
-| 0:04 | The desk | Tap **Return a sample gift** | One tap, no sign-up |
-| 0:07 | The receipt prints: flamingo sweater, Aunt Linda, too small | Wait | A real return |
-| 0:10 | "Monday, January 11, 2027", with the policy quoted under it | Wait | The date comes from the receipt |
-| 0:12 | The green stamp | Wait | Filed, and honest about where |
-| 0:17 | "I guess it didn't fit the bill." Rimshot, groan | Tap **Groan** once | The joke, with the AI model's runner-up under it |
-| 0:23 | The thank-you note | Scroll slowly | The model wrote it, through the connector |
-| 0:28 | Who's getting it? | Tap **Uncle Gary** | Siren: he lives with Aunt Linda |
-| 0:35 | Fake buttons | **Speak to manager**, then **Honk** | They do nothing, loudly |
-| 0:43 | The strip mall | **Undo Christmas** | Everything spins, one more carol joins in |
-| 0:50 | Further down | **Summon Aunt Linda** | "I can hear you." |
-| 0:55 | A shelf | Tap any clay thing | 150 things, 150 jokes |
-| 1:00 | The loudest it gets | Tap **Mute** | Dead silence. Hold it for 2 seconds |
-| 1:04 | The bottom of the page | Scroll and stop | What's real right now: OpenRouter |
-
-`scripts/rehearse.mjs` runs this and keeps one picture per shot.
+| Time | Tap | What it shows |
+|---|---|---|
+| 0:00 | Nothing. Four seconds of silence | The look, and one sentence on what Flo does |
+| 0:04 | **Return a sample gift** | The bell, alone. Then one kazoo |
+| 0:06 | | The receipt, then the return date with the policy it came from |
+| 0:10 | | The shoebox. A second tune joins, then a third |
+| 0:14 | **Groan** | The joke, with the AI model's runner-up under it |
+| 0:21 | | The thank-you note the model just wrote |
+| 0:26 | **Uncle Gary** | The siren. He lives with Aunt Linda, who gave it to you |
+| 0:32 | **Honk**, **Skip ad**, **Speak to manager** | Fake buttons, right under the return |
+| 0:42 | **Undo Christmas** | The whole mall turns over |
+| 0:46 | Two sweaters | 150 clay things, 150 jokes |
+| 0:54 | **Free snow**, **Refund my childhood** | All eight tunes at once |
+| 0:59 | **Mute** | A sock, no colour, dead silence |
 
 ## Watch out for
-- **The deadline date is right for early January.** "Days left" changes daily, so record it all in one go.
-- **The free model may be busy.** Then the note is Flo's own and there's no runner-up. Record again a minute later.
-- **Taps don't show.** Turn on touch marks in the screen recorder, or film a hand.
-- **Mute is a joke for the ears.** On screen only the button's word changes, so leave the silence in.
+- **Every take is different.** The model writes a new note each time, and "days left" changes daily.
+- **The free model may be busy.** The line under the note says who wrote it. If it wasn't the model, film again a minute later.
+- **`scripts/listen.py` checks the sound.** It fails a take that's silent, clipped, or where you can't pick out the bell, the first tune or the horn.

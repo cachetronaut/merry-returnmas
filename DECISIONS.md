@@ -77,3 +77,16 @@ Calls I made while building, and why. Newest stage last.
 - **Flo's jokes go first.** I let the model say when its joke beat hers. It claimed "It really stuck out its neck" beats "I guess it didn't fit the bill". So now hers win while she has any about that item. The model's best try is the runner-up, and it takes over once hers run out. Its jokes have to name the item and end on the double meaning.
 - **Still needs a decision: a licence for our own code.** There isn't one, which means all rights reserved.
 - **What the private Sprite did, Dec 26, late.** Ten sample returns in a row: ten had the live free model write the note, none fell back, 2.3 to 3.5 seconds each. All ten jokes were Flo's own. After that, a typed gift and a gift with a photo: the count of model calls stayed at 10. OpenRouter says $0 used.
+
+## Stage 7 (Dec 26, 2026, late): the draft film
+
+- **"Practice Box" is now a shoebox.** Until Box is connected, receipts go in "the shoebox under the counter". That's a real folder on the Sprite's disk. Flo reads each file back before she stamps it. The bottom of the page says it isn't Box.
+- **Nothing goes in the real Box yet.** The Box switch stays off until it's clear who can open the folder.
+- **Mute puts a sock in Flo's beak.** The clay freezes and the colour goes for a few seconds. The sock stays until you unmute.
+- **Fake buttons moved above each shop.** They were under it, which meant a long scroll past every shelf.
+- **The siren sits inside its own warning.** It used to cover the names.
+- **The bell rings alone, then one kazoo, then the rest.** They all started at once, and I measured it: you couldn't pick out the bell or the tune.
+- **Four extra clay pieces**, a shoebox, a sock, a fingerprint and Flo's wing with a pencil, are part of the page and aren't counted in the 150.
+- **Installed on the Sprite for filming:** Chrome from Google, and ffmpeg, Xvfb, PulseAudio and an emoji font from Ubuntu. Nothing new on the Mac.
+- **The film itself isn't in git.** It's in `demo/`, which is ignored.
+- **One Astra review of the film.** It said yes to both questions: ugly on purpose, and clear within ten seconds. It asked for three things, and all three are in: an opening line about the receipt, not the toaster, Flo's wing over the note, and lumpier countdown cards. It judged still frames and didn't hear the sound.

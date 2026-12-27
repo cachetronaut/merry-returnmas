@@ -22,7 +22,7 @@ One small Node server on one Fly Sprite. No packages, no build step. It runs as 
 
 **Your own gifts never go to an AI model.** Free models train on what they're sent, so Flo handles yours with plain rules and her own joke book. She can't read photos that way, so she asks you to type what it is.
 
-Box, Pinecone and Deepgram have live code behind their own switches, but aren't connected. Practice versions on the Sprite's disk fill in, and that code has only been run against a pretend gateway. The bottom of the page always says what's real.
+Box, Pinecone and Deepgram have live code behind their own switches, but aren't connected. Practice versions on the Sprite's disk fill in (for Box, that's Flo's shoebox), and that code has only been run against a pretend gateway. The bottom of the page always says what's real.
 
 The model proposes, code decides. The model never sets a date, files anything or approves a regift. The connector is limited to one Sprite and one kind of call, and the spending limit is in code.
 

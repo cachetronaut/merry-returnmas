@@ -255,4 +255,7 @@ $('#mute').onclick = () => { const m = !isMuted(); if (!m) wake(); setMuted(m); 
 showMute();
 addEventListener('pointerdown', (e) => { if (!isMuted() && !e.target.closest('#mute')) { wake(); if (desk) setUrgency(desk.nearest); } }, { once: true });
 
-ask('desk').then((d) => { showDesk(d); say(d.board.length ? d.line : 'Next! Show me what they gave you.'); }).catch(oops);
+ask('desk').then((d) => { showDesk(d);
+  let met = null; try { met = localStorage.getItem('met'); localStorage.setItem('met', '1'); } catch { /* private window */ }
+  say(met && d.board.length ? d.line : "Show me the receipt. I'll tell you when to take it back."); // the nagging starts on your second visit
+}).catch(oops);

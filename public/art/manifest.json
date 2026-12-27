@@ -151,6 +151,7 @@
  "unplugged": {"kind":"stamp","label":"The problem","w":277,"h":280},
  "desk": {"kind":"page","label":"Leopard print returns desk","w":860,"h":358},
  "logo": {"kind":"page","label":"Merry Returnmas","w":800,"h":406},
+ "pencil": {"kind":"page","label":"Flo's wing, with the pencil","w":300,"h":250},
  "print": {"kind":"page","label":"Where somebody pressed","w":160,"h":200},
  "shoebox": {"kind":"page","label":"The shoebox under the counter","w":420,"h":318},
  "snow": {"kind":"page","label":"Snow, 84 degrees","w":860,"h":180},
