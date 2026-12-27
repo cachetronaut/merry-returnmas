@@ -66,11 +66,11 @@ function say(line, voice) { $('#says').textContent = line; if (voice) speak(voic
 const oops = (e) => { say(e instanceof TypeError ? "I can't reach the desk. Check your connection and try again." : e.message); fx('honk'); };
 
 // Which services are real right now. The server says; this never guesses.
-const JOBS = { box: ['Box', 'files the receipts', 'A practice folder fills in.'], model: ['The model', 'reads photos and writes jokes and notes', "Rules and Flo's own joke book fill in, and she can't read photos."], pinecone: ['Pinecone', 'remembers who gave what', 'A small practice memory fills in.'], deepgram: ['Deepgram', "is Flo's voice", 'A squawk fills in.'] };
+const JOBS = { box: ['Box', 'files the receipts', 'A practice folder fills in.'], model: ['An AI model, through OpenRouter,', 'writes notes and tries out jokes for the sample gifts', 'Flo writes the notes and tells her own jokes.'], pinecone: ['Pinecone', 'remembers who gave what', 'A small practice memory fills in.'], deepgram: ['Deepgram', "is Flo's voice", 'A squawk fills in.'] };
 function showServices(now) {
   $('#mode-note').replaceChildren(...Object.entries(JOBS).map(([k, [name, does, instead]]) => {
     const s = now[k]; const real = !['standin', 'waiting'].includes(s);
-    const words = s === 'live' ? `${name} ${does}.` : s === 'untried' ? `${name} is connected. Flo hasn't needed it since she woke up.` : s === 'down' ? `${name} ${does}, but didn't answer last time.` : s === 'budget' ? `${name} has spent its allowance. ${instead}` : s === 'credit' ? `${name} is connected but has no credit. ${instead}`
+    const words = s === 'live' ? `${name} ${does}.${k === 'model' && desk?.keepsPrivate ? ' Your own gifts never go to it.' : ''}` : s === 'untried' ? `${name} is connected. Flo hasn't needed it since she woke up.` : s === 'busy' ? `${name} was too busy last time. ${instead}` : s === 'down' ? `${name} ${does}, but didn't answer last time.` : s === 'budget' ? `${name} has spent its allowance. ${instead}` : s === 'credit' ? `${name} is connected but has no credit. ${instead}`
       : `${name} isn't connected${s === 'waiting' ? ' all the way' : ''} yet. ${instead}`;
     const li = el('li', {}, el('b', {}, real ? ({ live: 'Real', untried: 'Untried' }[s] || 'Trouble') : 'Practice'), ` ${words}`); li.dataset.service = k; li.dataset.state = s; return li;
   }));
@@ -81,7 +81,7 @@ onVoice((by) => { if (by === 'fallback') { $('#says').append(el('small', {}, " (
 let desk = null; let current = null; let nextSample = 0; let busy = false; let tone = 'warm';
 function showDesk(d) {
   desk = d;
-  showServices(d.services);
+  showServices(d.services); $('#own-private').hidden = !d.keepsPrivate;
   $('#visits').textContent = String(d.visits).padStart(7, '0');
   const webcal = new URL(d.calendar, location.href); $('#cal').href = webcal.href.replace(/^https?/, 'webcal');
   $('#board').replaceChildren(...d.board.map(({ id, item, giver, store, deadline: q }) => {
@@ -154,7 +154,7 @@ const steps = {
   async joke(d) {
     const j = d.joke;
     const groan = el('button', { className: 'works red', textContent: 'Groan' });
-    const score = el('small', {}, j ? `${j.by === 'fallback' || j.by === 'book' ? 'This one is from her own joke book. ' : ''}Flo picked the worst of ${j.considered}. Groan and she'll learn.` : '');
+    const score = el('small', {}, j ? `${{ live: 'An AI model wrote this one. ', book: "Her own joke. It beat the AI model's. ", fallback: 'The AI model was busy, so this is her own. ', rules: 'Her own joke. No AI model saw your gift. ' }[j.by] || ''}Flo picked the worst of ${j.considered}. Groan and she'll learn.` : '');
     groan.onclick = async () => { fx('groan'); try { const r = await ask('groan', { joke: j.id }); score.textContent = `${r.groans} ${r.groans === 1 ? 'groan' : 'groans'}. ${r.line}`; } catch (e) { oops(e); } };
     print(el('div', { className: 'joke' }, el('blockquote', {}, d.line), score, j ? groan : null), 'end'); // the punchline at the bottom, so the date and stamp stay in view
     say(d.line, d.voice);

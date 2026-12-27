@@ -2,7 +2,7 @@ import { createServer } from 'node:http';
 import { createReadStream } from 'node:fs';
 import { mkdir, readFile, stat, writeFile } from 'node:fs/promises';
 import path from 'node:path';
-import { services } from './lib/connectors/index.mjs';
+import { keepsPrivate, services } from './lib/connectors/index.mjs';
 import { feed } from './lib/calendar.mjs';
 import { byCalendar, inLine, load, openDesk, rememberGift, save, sweep, wipe } from './lib/desk.mjs';
 import { isDate } from './lib/deadline.mjs';
@@ -67,7 +67,7 @@ async function myDesk(req, res, tz) {
 
 async function deskView(desk) {
   const n = nag(desk);
-  return { services: await services(), visits: await visits(), count: desk.count, people: desk.people, gifts: desk.gifts.map(({ id, item, giver }) => ({ id, item, giver })), board: n.board, nearest: n.nearest,
+  return { services: await services(), keepsPrivate, visits: await visits(), count: desk.count, people: desk.people, gifts: desk.gifts.map(({ id, item, giver }) => ({ id, item, giver })), board: n.board, nearest: n.nearest,
     line: n.line, voice: await say(n.line), calendar: `/calendar/${desk.calendar}.ics`, samples: SAMPLES.map(({ id, text }) => ({ id, text })) };
 }
 
@@ -92,7 +92,7 @@ async function api(req, res, url) {
         const s = SAMPLES.find((x) => x.id === input.sample);
         if (!s) throw new Refuse(404, "I don't have that sample.");
         const bytes = s.file ? await readFile(path.join(ROOT, 'samples', `${s.id}.${s.file}`)) : null;
-        job = { text: s.text, file: bytes && openFile({ base64: bytes.toString('base64') }) };
+        job = { invented: !input.voiceSample, text: s.text, file: bytes && openFile({ base64: bytes.toString('base64') }) };
       } else job = { text: String(input.text || '').slice(0, 500).trim(), file: openFile(input.file) };
       if (!job.text && !job.file) throw new Refuse(400, 'Show me something, hon. A photo, a PDF, or just type it.');
       res.writeHead(200, { 'content-type': 'application/x-ndjson', 'cache-control': 'no-store', 'x-accel-buffering': 'no' });
@@ -115,7 +115,7 @@ async function api(req, res, url) {
     if (route === 'POST /api/note') {
       const ret = desk.returns.find((r) => r.id === input.id);
       if (!ret) throw new Refuse(404, 'I lost that one.');
-      ret.note = await writeNote({ ...ret, tone: input.tone, sample: input.sample });
+      ret.note = await writeNote({ ...ret, tone: input.tone, sample: input.sample, invented: ret.invented && !input.sample }); // how you write is yours, so that stays here too
       await save(desk);
       return json(res, 200, { note: ret.note });
     }
