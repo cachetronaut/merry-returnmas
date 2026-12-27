@@ -130,7 +130,7 @@ const TWELVE = [[-5, .5], [-5, .5], [0, 1], [0, .5], [0, .5], [0, 1], [-1, .5], 
 const SYNE = [[-5, 1], [0, 1.5], [0, .5], [0, 1], [4, 1], [2, 1.5], [0, .5], [2, 1], [4, 1], [0, 1.5], [0, .5], [4, 1], [7, 1], [9, 3], [9, 1], [7, 1.5], [4, .5], [4, 1], [0, 1], [2, 1.5], [0, .5], [2, 1], [4, 1], [0, 1.5], [-3, .5], [-3, 1], [-5, 1], [0, 3]];
 const PLAYERS = [
   { tune: JINGLE, beat: 0.3, base: 523, play: (f, t, l) => { // kazoo
-    tone('sawtooth', f * 0.985, t, l, 0.4, band, { curve: 0.03, filter: ['bandpass', 1300, 1.4] }); tone('square', f * 1.012, t, l, 0.14, band, { curve: 0.03, filter: ['bandpass', 2300, 3] }); } },
+    tone('sawtooth', f * 0.985, t, l, 0.75, band, { curve: 0.03, filter: ['bandpass', 1300, 1.4] }); tone('square', f * 1.012, t, l, 0.24, band, { curve: 0.03, filter: ['bandpass', 2300, 3] }); } },
   { tune: DECK, beat: 0.33, base: 262, play: (f, t, l) => [1, 1.26].forEach((k) => tone('sawtooth', f * k, t, l * 0.8, 0.26, band, { filter: ['lowpass', 1300, 4] })) }, // car horn
   { tune: WISH, beat: 0.37, base: 1046, play: (f, t) => { tone('sine', f, t, 0.8, 0.5, band, { curve: 0.003 }); tone('sine', f * 2.76, t, 0.35, 0.18, band, { curve: 0.003 }); } }, // doorbell
   { tune: TREE, beat: 0.52, base: 784, play: (f, t) => [1, 1.04, 2.92].forEach((k, i) => tone('triangle', f * k, t, 1.3 - i * 0.4, 0.42 / (i + 1), band, { curve: 0.002 })) }, // bells, dropped down some stairs

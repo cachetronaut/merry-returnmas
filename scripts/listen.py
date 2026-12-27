@@ -32,24 +32,28 @@ quiet = np.mean([rms(body[i:i + R // 2]) < -45 for i in range(0, len(body) - R /
 show(quiet < .05, 'not silent', f'{rms(body):.1f} dB on average, {quiet * 100:.0f}% of half-seconds near silent')
 flat = np.mean((np.abs(x[1:]) > .98) & (np.abs(np.diff(x)) < 1e-4)); peak = np.abs(x).max()
 show(peak < .99 and flat == 0, 'not clipped', f'highest peak {20 * np.log10(peak):.1f} dB, {flat * 100:.3f}% flat tops, peaks {20 * np.log10(peak) - rms(body):.0f} dB over the average')
-t = at('sample gift'); own = sum(power(t + .02, f) for f in (2093, 4190, 5580)); rest = power(t + .02, 1000, wide=.99)
-show(own / rest > .3, 'the bell', f'its three notes hold {100 * own / rest:.0f}% of the sound as it rings')
+t = at('sample gift') + .02; own = sum(power(t, f) for f in (2093, 4190, 5580)); every = power(t, R / 4, wide=1)
+show(own / every > .3, 'the bell', f'its three notes hold {100 * own / every:.0f}% of the sound as it rings')
 t = at('Honk'); up = [10 * np.log10(power(t + .35, f, .5) / power(t - .7, f, .5)) for f in (183, 231, 274, 327)]
 show(np.mean(up) > 8, 'a fake button (Honk)', f'its four horns rise {np.mean(up):.0f} dB over the band')
-# Jingle Bells on kazoo: at each note, is the tune's own pitch the strongest of the 13 around it?
+# Jingle Bells on kazoo, while the note is on screen and nobody's talking. At each beat, which of 13 pitches is strongest?
+# The same notes in a scrambled order get the same number of tries, so luck shows up as luck.
 tune = [(4, 1), (4, 1), (4, 2), (4, 1), (4, 1), (4, 2), (4, 1), (7, 1), (0, 1.5), (2, .5), (4, 4), (5, 1), (5, 1), (5, 1.5), (5, .5), (5, 1), (4, 1), (4, 1), (4, .5), (4, .5), (4, 1), (2, 1), (2, 1), (4, 1), (2, 2), (7, 2)]
-# Flo talks over it and the band ducks for her, so this counts the stretch with the note on screen, when nobody's talking.
-best = 0
-for start in np.arange(at('sample gift') + .6, at('sample gift') + 1.6, .03):
-    s, hits, beats = start, 0, 0
-    for n, b in tune * 6:
-        if not at('note') + .3 < s < at('Uncle Gary') - .3:
-            s += b * .3; beats += 1; s += 1.2 * (beats % len(tune) == 0); continue
-        beats += 1; hits += 1j
-        p = [power(s + .04, 523 * .985 * 2 ** (k / 12), min(.25, b * .3), .02) + power(s + .04, 1046 * .985 * 2 ** (k / 12), min(.25, b * .3), .02) for k in range(-2, 11)]
-        hits += np.argmax(p) - 2 == n; s += b * .3; s += 1.2 * (beats % len(tune) == 0)
-    best = max(best, hits.real / max(1, hits.imag))
-show(best > .4, 'a jingle (Jingle Bells, kazoo)', f'its note is the strongest at {best * 100:.0f}% of its beats, with chance at 8%')
+lo, hi = at('note') + .2, at('Uncle Gary') - .3; kazoo = lambda k: 523 * .985 * 2 ** (k / 12)
+top = np.array([np.argmax([sum(power(s, h * kazoo(k), .14, .02) for h in (1, 2, 3)) for k in range(-2, 11)]) - 2 for s in np.arange(lo, hi, .01)])
+def score(notes):
+    best = 0
+    for start in np.arange(at('sample gift') + .6, at('sample gift') + 1.6, .02):
+        s, got = start, []
+        while s < hi:
+            for n, (_, b) in zip(notes, tune):
+                i = round((s + .05 - lo) * 100); s += b * .3
+                if 0 <= i < len(top): got.append(top[i] == n)
+            s += 1.2
+        best = max(best, np.mean(got))
+    return best
+notes = [n for n, _ in tune]; rnd = np.random.default_rng(1); luck = [score(rnd.permutation(notes)) for _ in range(40)]; real = score(notes)
+show(real > max(luck), 'a jingle (Jingle Bells, kazoo)', f'right note on top at {real * 100:.0f}% of its beats. Scrambled 40 ways: {np.mean(luck) * 100:.0f}% on average, {max(luck) * 100:.0f}% at best')
 end = x[int((at('Mute') + .4) * R):int((at('end') - .2) * R)]
 show(rms(end) < -80, 'Mute', f'{rms(end):.0f} dB afterwards')
 sys.exit(not ok)
