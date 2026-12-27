@@ -36,10 +36,10 @@ t = at('sample gift') + .02; own = sum(power(t, f) for f in (2093, 4190, 5580));
 show(own / every > .3, 'the bell', f'its three notes hold {100 * own / every:.0f}% of the sound as it rings')
 t = at('Honk'); up = [10 * np.log10(power(t + .35, f, .5) / power(t - .7, f, .5)) for f in (183, 231, 274, 327)]
 show(np.mean(up) > 8, 'a fake button (Honk)', f'its four horns rise {np.mean(up):.0f} dB over the band')
-# Jingle Bells on kazoo, while the note is on screen and nobody's talking. At each beat, which of 13 pitches is strongest?
+# Jingle Bells on kazoo, in the seconds before the others join in, with Flo and the printer going. At each beat, which of 13 pitches is strongest?
 # The same notes in a scrambled order get the same number of tries, so luck shows up as luck.
 tune = [(4, 1), (4, 1), (4, 2), (4, 1), (4, 1), (4, 2), (4, 1), (7, 1), (0, 1.5), (2, .5), (4, 4), (5, 1), (5, 1), (5, 1.5), (5, .5), (5, 1), (4, 1), (4, 1), (4, .5), (4, .5), (4, 1), (2, 1), (2, 1), (4, 1), (2, 2), (7, 2)]
-lo, hi = at('note') + .2, at('Uncle Gary') - .3; kazoo = lambda k: 523 * .985 * 2 ** (k / 12)
+lo, hi = at('sample gift') + .8, at('sample gift') + 6.2; kazoo = lambda k: 523 * .985 * 2 ** (k / 12)
 top = np.array([np.argmax([sum(power(s, h * kazoo(k), .14, .02) for h in (1, 2, 3)) for k in range(-2, 11)]) - 2 for s in np.arange(lo, hi, .01)])
 def score(notes):
     best = 0

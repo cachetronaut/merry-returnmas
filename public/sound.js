@@ -1,6 +1,6 @@
 // Everything you hear is made here, in the browser, on purpose. One gate for all of it: Mute shuts the gate,
 // stops what's playing and forgets what was queued.
-let ctx = null; let out = null; let band = null; let muted = false; let bandSize = 0;
+let ctx = null; let out = null; let band = null; let lead = null; let muted = false; let bandSize = 0;
 let voiceJob = 0; let encore = 0; let encoreOff; // encore: extra players the fake buttons have let in
 const song = new Map();
 const playing = new Set(); const timers = new Set();
@@ -23,6 +23,7 @@ export function wake() {
     out = ctx.createGain(); out.gain.value = muted ? 0 : 0.8;
     const squash = ctx.createDynamicsCompressor(); out.connect(squash); squash.connect(ctx.destination);
     band = ctx.createGain(); band.gain.value = 0.2; band.connect(out);
+    lead = ctx.createGain(); lead.gain.value = 0.2; lead.connect(out);
   }
   if (!muted && ctx.state === 'suspended') ctx.resume();
 }
@@ -106,7 +107,7 @@ const FX = {
 export const EFFECTS = Object.keys(FX);
 // The band gets out of the way of a punchline.
 const LOUD = { rimshot: 1.6, groan: 1.8, siren: 3 };
-function duck(len) { const t = ctx.currentTime; band.gain.cancelScheduledValues(t); band.gain.setTargetAtTime(0.03, t, 0.04); band.gain.setTargetAtTime(0.2, t + len, 0.3); }
+function duck(len) { const t = ctx.currentTime; [[band, 0.03], [lead, 0.1]].forEach(([b, low]) => { b.gain.cancelScheduledValues(t); b.gain.setTargetAtTime(low, t, 0.04); b.gain.setTargetAtTime(0.2, t + len, 0.3); }); } // you can still hum the first tune under her
 const heard = []; // the last few effects that really played, so the proof can check
 export function fx(name, delay = 0) {
   if (!ready() || playing.size > 600) return; // even a cacophony has a fire code
@@ -130,7 +131,7 @@ const TWELVE = [[-5, .5], [-5, .5], [0, 1], [0, .5], [0, .5], [0, 1], [-1, .5], 
 const SYNE = [[-5, 1], [0, 1.5], [0, .5], [0, 1], [4, 1], [2, 1.5], [0, .5], [2, 1], [4, 1], [0, 1.5], [0, .5], [4, 1], [7, 1], [9, 3], [9, 1], [7, 1.5], [4, .5], [4, 1], [0, 1], [2, 1.5], [0, .5], [2, 1], [4, 1], [0, 1.5], [-3, .5], [-3, 1], [-5, 1], [0, 3]];
 const PLAYERS = [
   { tune: JINGLE, beat: 0.3, base: 523, play: (f, t, l) => { // kazoo
-    tone('sawtooth', f * 0.985, t, l, 0.75, band, { curve: 0.03, filter: ['bandpass', 1300, 1.4] }); tone('square', f * 1.012, t, l, 0.24, band, { curve: 0.03, filter: ['bandpass', 2300, 3] }); } },
+    tone('sawtooth', f * 0.985, t, l, 0.75, lead, { curve: 0.03, filter: ['bandpass', 1300, 1.4] }); tone('square', f * 1.012, t, l, 0.24, lead, { curve: 0.03, filter: ['bandpass', 2300, 3] }); } },
   { tune: DECK, beat: 0.33, base: 262, play: (f, t, l) => [1, 1.26].forEach((k) => tone('sawtooth', f * k, t, l * 0.8, 0.26, band, { filter: ['lowpass', 1300, 4] })) }, // car horn
   { tune: WISH, beat: 0.37, base: 1046, play: (f, t) => { tone('sine', f, t, 0.8, 0.5, band, { curve: 0.003 }); tone('sine', f * 2.76, t, 0.35, 0.18, band, { curve: 0.003 }); } }, // doorbell
   { tune: TREE, beat: 0.52, base: 784, play: (f, t) => [1, 1.04, 2.92].forEach((k, i) => tone('triangle', f * k, t, 1.3 - i * 0.4, 0.42 / (i + 1), band, { curve: 0.002 })) }, // bells, dropped down some stairs
@@ -155,8 +156,8 @@ function perform(i) {
   };
   step();
 }
-// They come in one at a time, after the bell, so you hear each one ruin the last.
-function startBand() { for (let i = 0; i < size(); i++) later(() => perform(i), 800 + i * 1500); }
+// After the bell, one kazoo gets a few seconds alone. Then the others ruin it, one at a time.
+function startBand() { for (let i = 0; i < size(); i++) later(() => perform(i), i ? 5000 + i * 1200 : 800); }
 // The nearer the nearest deadline, the more of them play at once. On the last day it's all eight.
 export function setUrgency(days) {
   const n = days == null ? 1 : days <= 0 ? 8 : days <= 2 ? 6 : days <= 7 ? 4 : days <= 14 ? 3 : 2;
@@ -167,7 +168,7 @@ export function setUrgency(days) {
 // Every fake button lets one more player in. They leave when it has been quiet for a while.
 export function pileOn() {
   if (!ready()) return;
-  encore = Math.min(PLAYERS.length, encore + 1); perform(size() - 1);
+  encore = Math.min(PLAYERS.length, encore + 1); for (let i = 0; i < size(); i++) perform(i);
   clearTimeout(encoreOff); timers.delete(encoreOff); encoreOff = later(() => { encore = 0; }, 25000);
 }
 
