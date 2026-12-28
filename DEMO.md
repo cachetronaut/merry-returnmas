@@ -7,7 +7,7 @@
 | 0:00 | Nothing. Four seconds of silence | The look, and one sentence on what Flo does |
 | 0:04 | **Return a sample gift** | The bell, alone. Then one kazoo |
 | 0:06 | | The receipt, then the return date with the policy it came from |
-| 0:10 | | The shoebox. A second tune joins, then a third |
+| 0:10 | | The "Filed in Box" stamp, once Box confirms. A second tune joins, then a third |
 | 0:14 | **Groan** | The joke, with the AI model's runner-up under it |
 | 0:21 | | The thank-you note the model just wrote |
 | 0:26 | **Uncle Gary** | The siren. He lives with Aunt Linda, who gave it to you |
@@ -22,4 +22,4 @@
 - **The free model may be busy, or out for the day.** Check it first with a desk that has `STANDIN=box`, so a dud take doesn't leave files in the real Box. The free models share a daily limit that starts over at 00:00 UTC. We hit it on Dec 27 after about 26 calls of our own.
 - **`scripts/listen.py` checks the sound.** It fails a take that's silent, clipped, or where you can't pick out the bell, the first tune or the horn.
 
-**Box is live now.** The draft was filmed the day before, so it shows the shoebox. A new take would show the Box stamp instead, and each take leaves two or more files in the real Box for good.
+**Two films, both in `demo/`, which git ignores.** `merry-returnmas-draft.mp4` was filmed on Dec 26, before Box was connected, so it shows the shoebox. `merry-returnmas-box.mp4` was filmed on Dec 27 and shows the real "Filed in Box" stamp. Each new take leaves two files in the real Box for good.

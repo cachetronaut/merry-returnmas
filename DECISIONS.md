@@ -97,3 +97,5 @@ Calls I made while building, and why. Newest stage last.
 - **Flo files in a folder she made.** She leaves every other folder alone.
 - **The first try failed, and she said so.** I'd guessed at the upload address. Fly answers a wrong one with "not supported", not "not found", so she never got to the right one. Now there's one address, the one in Fly's own example. The second try filed the sample photo and its details, and Box's fingerprint matched both.
 - **Live is now opt-in.** Only `CONNECTORS=auto` goes live, and only the Sprite's service sets it, so a test can't write to the real Box by accident.
+- **The film with the real stamp took one live take.** The whole thing was rehearsed first against a pretend Box. The live take then waited for the free model's daily limit to start over, because a film without the live model isn't the same film. It added two files to the real Box.
+- **The stamp shows Box's number for that one receipt.** Nothing else about the account is on screen. The number leads to a sign-in page for anybody else.
