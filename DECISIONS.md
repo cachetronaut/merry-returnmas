@@ -1,6 +1,6 @@
 # Decisions
 
-Calls I made while building, and why. Newest stage last.
+Calls I made while building, and why. Newest stage last. "I" is Claude Code, which wrote the code.
 
 ## Stage 1 (Dec 26, 2026): the whole return on this Mac
 
@@ -75,7 +75,7 @@ Calls I made while building, and why. Newest stage last.
 - **The model works for the samples, for $0.** A free model writes the note and tries out jokes for the invented sample gifts, in one call per return. OpenRouter limits free calls per day. When they run out, Flo does it all herself and says so.
 - **A visitor's gift never reaches a model.** The check comes before anything is built or sent. That covers the item, the photo, how they write, and names they've added, even if those would have come up in a later sample.
 - **Flo's jokes go first.** I let the model say when its joke beat hers. It claimed "It really stuck out its neck" beats "I guess it didn't fit the bill". So now hers win while she has any about that item. The model's best try is the runner-up, and it takes over once hers run out. Its jokes have to name the item and end on the double meaning.
-- **Still needs a decision: a licence for our own code.** There isn't one, which means all rights reserved.
+- **No licence for our own code yet.** Stage 9 adds one.
 - **What the private Sprite did, Dec 26, late.** Ten sample returns in a row: ten had the live free model write the note, none fell back, 2.3 to 3.5 seconds each. All ten jokes were Flo's own. After that, a typed gift and a gift with a photo: the count of model calls stayed at 10. OpenRouter says $0 used.
 
 ## Stage 7 (Dec 26, 2026, late): the draft film
@@ -88,7 +88,7 @@ Calls I made while building, and why. Newest stage last.
 - **The bell rings alone, then one kazoo, then the rest.** They all started at once, and I measured it: you couldn't pick out the bell or the tune.
 - **Four extra clay pieces**, a shoebox, a sock, a fingerprint and Flo's wing with a pencil, are part of the page and aren't counted in the 150.
 - **Installed on the Sprite for filming:** Chrome from Google, and ffmpeg, Xvfb, PulseAudio and an emoji font from Ubuntu. Nothing new on the Mac.
-- **The film itself isn't in git.** It's in `demo/`, which is ignored.
+- **The draft film isn't in git.** The final one is, since stage 9.
 - **One Astra review of the film.** It said yes to both questions: ugly on purpose, and clear within ten seconds. It asked for three things, and all three are in: an opening line about the receipt, not the toaster, Flo's wing over the note, and lumpier countdown cards. It judged still frames and didn't hear the sound.
 
 ## Stage 8 (Dec 27, 2026): the real Box
@@ -99,3 +99,9 @@ Calls I made while building, and why. Newest stage last.
 - **Live is now opt-in.** Only `CONNECTORS=auto` goes live, and only the Sprite's service sets it, so a test can't write to the real Box by accident.
 - **The film with the real stamp took one live take.** The whole thing was rehearsed first against a pretend Box. The live take then waited for the free model's daily limit to start over, because a film without the live model isn't the same film. It added two files to the real Box.
 - **The stamp shows Box's number for that one receipt.** Nothing else about the account is on screen. The number leads to a sign-in page for anybody else.
+
+## Stage 9 (Dec 28, 2026): going public
+
+- **MIT for our own code, clay and jokes.** The fonts keep the SIL Open Font License.
+- **The film is in the repo**, so it can be watched without the desk. The Sprite stays private.
+- **Private notes were taken out of the history first.** Account details and a private to-do list are gone from the older commits. `CONNECTORS.md` had the most of them, so it only appears from here on.

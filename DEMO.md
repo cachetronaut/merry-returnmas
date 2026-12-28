@@ -22,4 +22,4 @@
 - **The free model may be busy, or out for the day.** Check it first with a desk that has `STANDIN=box`, so a dud take doesn't leave files in the real Box. The free models share a daily limit that starts over at 00:00 UTC. We hit it on Dec 27 after about 26 calls of our own.
 - **`scripts/listen.py` checks the sound.** It fails a take that's silent, clipped, or where you can't pick out the bell, the first tune or the horn.
 
-**Two films, both in `demo/`, which git ignores.** `merry-returnmas-draft.mp4` was filmed on Dec 26, before Box was connected, so it shows the shoebox. `merry-returnmas-box.mp4` was filmed on Dec 27 and shows the real "Filed in Box" stamp. Each new take leaves two files in the real Box for good.
+**The film is `demo/merry-returnmas-box.mp4`**, filmed on Dec 27, 63 seconds. Each new take leaves two files in the real Box for good, because Flo can't delete them.

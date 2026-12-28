@@ -2,6 +2,10 @@
 
 A Christmas returns desk in North Pole, Florida, staffed by Flo Mingo, a flamingo in an ugly sweater. Built for Fly.io's Hack-mas, from scratch, starting December 26, 2026.
 
+[![The desk: Flo the clay flamingo in a Santa hat and a reindeer sweater, with a melting snowman and a sunburnt Santa](demo/poster.jpg)](demo/merry-returnmas-box.mp4)
+
+**[Watch the video](demo/merry-returnmas-box.mp4)** (63 seconds, turn the sound on). It's one real-time take of the real page, with the live model and a real upload to Box. The desk itself runs on a private Sprite, so to try it, run it yourself.
+
 Show Flo a gift you don't want. She:
 
 - **finds the return deadline**, from the policy printed on the receipt or from the store's own policy page, with the link. If neither says, she tells you she doesn't know. She never guesses.
@@ -39,10 +43,11 @@ npm start          # http://127.0.0.1:8080, with practice versions of every serv
 npm run prove      # drives a real server through everything above; the page checks need Google Chrome on a Mac
 ```
 
-`DECISIONS.md` has every call made along the way, and why. `DEMO.md` is the shot list.
+`DECISIONS.md` has the calls made along the way, and why. `DESIGN.md` is the plan it was built from, `CONNECTORS.md` covers the four services, and `DEMO.md` is the shot list.
 
-## Credits
+## Licence and credits
 
+- Our code, clay and jokes: MIT, in `LICENSE`. The fonts keep their own licence.
 - Fonts: Gluten and Comic Neue, SIL Open Font License 1.1, text in `public/fonts/OFL.txt`.
 - Music: eight public domain tunes, played by code in the browser. No recordings or samples.
 - Clay models, drawings, sound effects and jokes were made for this project with AI help. The code was written with Claude Code.

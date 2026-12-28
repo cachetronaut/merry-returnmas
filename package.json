@@ -1,6 +1,7 @@
 {
   "name": "merry-returnmas",
   "private": true,
+  "license": "MIT",
   "type": "module",
   "description": "A Christmas returns desk in North Pole, Florida, staffed by a flamingo.",
   "engines": { "node": ">=22" },
