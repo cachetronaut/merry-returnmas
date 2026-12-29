@@ -2,9 +2,9 @@
 
 A Christmas returns desk in North Pole, Florida, staffed by Flo Mingo, a flamingo in an ugly sweater. Built for Fly.io's Hack-mas, from scratch, starting December 26, 2026.
 
-[![The desk: Flo the clay flamingo in a Santa hat and a reindeer sweater, with a melting snowman and a sunburnt Santa](demo/poster.jpg)](demo/merry-returnmas-box.mp4)
+[![The desk: Flo the clay flamingo in a Santa hat and a reindeer sweater, with a melting snowman and a sunburnt Santa](demo/poster.jpg)](demo/merry-returnmas-box.mp4?raw=true)
 
-**[Watch the video](demo/merry-returnmas-box.mp4)** (63 seconds, turn the sound on). It's one real-time take of the real page, with the live model and a real upload to Box. The desk itself runs on a private Sprite, so to try it, run it yourself.
+**[Watch the video](demo/merry-returnmas-box.mp4?raw=true)** (63 seconds, a 10 MB download, turn the sound on). It's one real-time take of the real page, with the live model and a real upload to Box. The desk itself runs on a private Sprite, so to try it, run it yourself.
 
 Show Flo a gift you don't want. She:
 
